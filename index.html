@@ -9,60 +9,995 @@
 </head>
 <body>
 <tw-story><noscript><tw-noscript>JavaScript needs to be enabled to play Waymo Final Project.</tw-noscript></noscript></tw-story>
-<tw-storydata name="Waymo Final Project" startnode="12" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="510519FF-682E-4262-B6A2-D734489ABE58" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">tw-sidebar,
-tw-icon {
-    display: none !important;
+<tw-storydata name="Waymo Final Project" startnode="13" creator="Twine" creator-version="2.12.1" format="Harlowe" format-version="3.3.9" ifid="510519FF-682E-4262-B6A2-D734489ABE58" options="" tags="" zoom="1" hidden><style role="stylesheet" id="twine-user-stylesheet" type="text/twine-css">* {
+  box-sizing: border-box;
 }
-}</style><script role="script" id="twine-user-script" type="text/twine-javascript"></script><tw-passagedata pid="1" name="About" tags="" position="925,450" size="100,100">&lt;h1&gt;About the Project&lt;/h1&gt;
 
-&lt;h3&gt;Waymo &amp; the Stopped School Bus&lt;/h3&gt;
+html,
+body {
+  margin: 0;
+  background: #e5e1d6;
+  color: #202e32;
+}
 
+tw-story {
+  display: block;
+  background: transparent;
+  color: #253331;
+  font: 18px/1.62 Georgia,serif;
+}
+
+tw-passage {
+  display: block;
+  max-width: 790px;
+  margin: auto;
+  background: #fffdf5;
+  border-top: 5px solid #bb891b;
+  box-shadow: 0 2px 9px #26352818;
+  overflow-wrap: anywhere;
+}
+
+tw-sidebar {
+  display: none;
+}
+
+h1 {
+  font: normal clamp(40px,6vw,64px)/1.03 Georgia,serif;
+  letter-spacing: -.045em;
+  margin: 0 0 24px;
+  color: #193c37;
+}
+
+h3 {
+  font: 650 17px/1.4 'Segoe UI',sans-serif;
+  color: #34554c;
+  margin: 24px 0 12px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid #c5c4b5;
+  margin: 24px 0;
+}
+
+.game-navbar {
+  position: fixed;
+  z-index: 1000;
+  inset: 0 0 auto;
+  background: #193c37;
+  color: #fffdf5;
+  border-bottom: 3px solid #c99b39;
+  font: 14px/1.45 'Segoe UI',sans-serif;
+}
+
+.navbar-inner,
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-inner {
+  justify-content: space-between;
+  max-width: 1080px;
+  padding: 8px 24px;
+  margin: auto;
+}
+
+.game-brand,
+.start-eyebrow, .start-footer {
+  font: 600 12px/1.5 Consolas,monospace;
+  letter-spacing: .09em;
+}
+
+.game-brand:before {
+  content: '';
+  display: inline-block;
+  background: repeating-linear-gradient(115deg,#e9b947 0 4px,transparent 4px 8px);
+  width: 26px;
+  height: 14px;
+  margin-right: 10px;
+  vertical-align: middle;
+}
+
+.nav-links {
+  gap: 14px;
+}
+
+.nav-links details {
+  position: relative;
+}
+
+.nav-links summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 3px;
+}
+
+.nav-links summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:hover, details[open]>summary {
+  color: #ffdc80;
+}
+
+:focus-visible {
+  outline: 3px solid #c68d19;
+  outline-offset: 2px;
+}
+
+.nav-panel {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  width: 310px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 20px 24px;
+  background: #fffdf5;
+  color: #243a33;
+  border: 1px solid #babbae;
+  box-shadow: 0 8px 22px #17292232;
+}
+
+.nav-panel h3,
+.nav-panel p:first-child {
+  margin-top: 0;
+}
+
+.nav-small {
+  font-size: 12px;
+  color: #506159;
+}
+
+.start-screen {
+  position: relative;
+}
+
+.start-screen:before {
+  content: '';
+  display: block;
+  height: clamp(48px,8vw,88px);
+  margin-bottom: 28px;
+  background: repeating-linear-gradient(111deg,transparent 0 20px,#f2e9c9 20px 35px,transparent 35px 46px) center / 65% 64% no-repeat,#3e4b47;
+  border-block: 4px double #e4bb5e;
+}
+
+.start-eyebrow {
+  color: #6f5116;
+  margin-bottom: 16px;
+}
+
+.start-question {
+  font-size: clamp(21px,3vw,27px);
+  line-height: 1.35;
+  max-width: 32em;
+}
+
+.start-description,
+.start-footer {
+  color: #52635b;
+}
+
+.start-footer {
+  border-top: 1px solid #c5c4b5;
+  padding-top: 14px;
+  margin: 28px 0 18px;
+}
+
+tw-link,
+tw-link.visited {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding: 9px 14px;
+  margin: 7px 0;
+  background: #254a41;
+  color: white;
+  border-left: 4px solid #ceaa50;
+  font: 600 16px/1.4 'Segoe UI',sans-serif;
+  text-align: left;
+}
+
+tw-link:after {
+  content: '→';
+}
+
+tw-link:hover, tw-link.visited:hover {
+  background: #356354;
+  color: white;
+}
+
+.record {
+  padding: 18px clamp(14px,3vw,30px);
+  margin: 24px 0;
+  background: #f2f0e5;
+  border-left: 3px solid #93825c;
+}
+
+.record.interview {
+  font-style: italic;
+}
+
+.record b {
+  font-style: normal;
+}
+
+.record.email {
+  background: #edf3ee;
+  border: 1px solid #bdccbf;
+  font: 16px/1.65 'Segoe UI',sans-serif;
+}
+
+.record.call {
+  border-left: 4px double #45746c;
+  background: #eef2ed;
+}
+
+.record.report {
+  border: 1px solid #b7b6a9;
+  border-top: 4px double #636857;
+  font: 15px/1.55 Consolas,monospace;
+}
+
+tw-expression:empty+br, tw-hook:empty+br {
+  display: none;
+}
+
+@media (max-width:640px) {
+  tw-story {
+    font-size: 17px;
+  }
+
+  .navbar-inner {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 8px 16px 0;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .nav-links summary {
+    padding: 8px 0;
+  }
+
+  .nav-panel {
+    position: fixed;
+    top: auto;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .start-eyebrow {
+    font-size: 11px;
+  }
+
+}
+
+tw-passage {
+  position: relative;
+}
+
+tw-passage ul {
+  margin: 8px 0 22px;
+  padding-left: 1.4em;
+}
+
+tw-passage li+li {
+  margin-top: 4px;
+}
+
+.choices br,
+.choices tw-consecutive-br {
+  display: none;
+}
+
+.choices tw-link {
+  margin: 7px 0;
+}
+
+.stamp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #c4c7b8;
+  padding-top: 12px;
+  margin: 20px 0 12px;
+}
+
+.stamp time {
+  flex: none;
+  color: #f9f7e8;
+  background: #31564e;
+  padding: 4px 9px;
+  font: 600 14px/1.4 Consolas,monospace;
+  letter-spacing: .045em;
+}
+
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(0,790px);
+  gap: 28px;
+  justify-content: center;
+  align-items: start;
+  padding: 96px 22px 48px;
+}
+
+tw-story {
+  grid-column: 2;
+  min-width: 0;
+  width: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+
+tw-passage {
+  width: 100%;
+  margin: 0;
+}
+
+.shift {
+  grid-column: 1;
+  grid-row: 1;
+  position: sticky;
+  top: 96px;
+  width: 100%;
+  padding: 14px 0;
+  border-block: 2px solid #657a6b;
+  color: #284739;
+  font: 14px/1.4 'Segoe UI',sans-serif;
+}
+
+.shift strong {
+  font: 700 12px Consolas,monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.week {
+  display: flex;
+  gap: 3px;
+  margin: 12px 0;
+}
+
+.week span {
+  padding: 4px;
+  font: 12px Consolas,monospace;
+}
+
+.week .completed {
+  background: #294b40;
+  color: white;
+}
+
+.week [aria-current=date]:not(.completed) {
+  outline: 1px solid #294b40;
+  outline-offset: -1px;
+}
+
+.shift h2 {
+  font: 26px Georgia,serif;
+  margin: 8px 0 0;
+}
+
+.shift-time {
+  font: 600 29px/1.4 Consolas,monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.shift progress {
+  width: 100%;
+  height: 7px;
+  accent-color: #55745b;
+}
+
+.shift dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 12px 0 0;
+}
+
+.shift dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+tw-passage .summary-list {
+  margin: 8px 0 16px;
+  padding-left: 1.35em;
+}
+
+.summary-list li {
+  margin: 0 0 5px;
+}
+
+tw-passage>tw-consecutive-br {
+  height: .45em;
+}
+
+@media (max-width:799px) {
+  body {
+    display: block;
+    padding: 90px 12px 24px;
+  }
+
+  .shift {
+    position: static;
+    margin: 0 auto 12px;
+    max-width: 790px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 3px 10px;
+    padding: 8px 0;
+  }
+
+  .week {
+    margin: 0;
+  }
+
+  .shift h2 {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .shift-time {
+    font-size: 22px;
+    text-align: right;
+  }
+
+  .shift progress,
+.shift dl {
+    grid-column: 1/-1;
+  }
+
+  .shift dl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px 8px;
+    margin: 2px 0 0;
+    font-size: 12px;
+  }
+
+}
+
+tw-passage h1 {
+  font-size: clamp(31px,3vw,42px);
+  margin: 0 0 12px;
+}
+
+tw-passage h3:not(.stamp) {
+  margin: 14px 0 7px;
+}
+
+tw-passage .stamp {
+  font-size: 16px;
+  margin: 14px 0 8px;
+  padding-top: 8px;
+}
+
+tw-passage .stamp time {
+  font-size: 13px;
+  padding: 3px 7px;
+}
+
+tw-passage {
+  padding: clamp(20px,3.6vw,40px);
+  line-height: 1.52;
+}
+
+tw-passage hr {
+  margin: 14px 0;
+}
+
+.activity {
+  border-top: 1px solid #b3b8a9;
+  margin-top: 12px;
+  padding-top: 8px;
+}
+
+.activity h3 {
+  font: 600 14px/1.4 'Segoe UI',sans-serif;
+  margin: 0 0 7px;
+}
+
+.activity ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activity li {
+  display: grid;
+  grid-template-columns: 61px 1fr;
+  gap: 5px;
+  margin: 4px 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.activity time {
+  font: 12px/1.5 Consolas,monospace;
+  color: #485c50;
+}
+
+@media (min-width:800px) {
+  .shift {
+    max-height: calc(100dvh - 108px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+}
+
+@media (max-width:799px) {
+  .activity {
+    grid-column: 1/-1;
+    margin: 2px 0 0;
+  }
+
+  .activity ol {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 16px;
+  }
+
+  .activity li {
+    display: flex;
+    align-items: baseline;
+  }
+
+}
+
+.evidence-files details {
+  border-top: 1px solid #c4c7b8;
+  padding: 3px 0;
+}
+
+.evidence-files details>summary {
+  color: #24483c;
+  font-weight: 600;
+  list-style: disclosure-closed;
+  padding: 8px 0;
+}
+
+.evidence-files details[open]>summary {
+  color: #24483c;
+  list-style: disclosure-open;
+}
+
+.evidence-files details p {
+  font: 16px/1.45 Georgia,serif;
+  white-space: pre-line;
+}
+
+.restart-confirm {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+}
+
+.cancel-restart {
+  background: transparent;
+  color: #254a41;
+  border: 1px solid #809187;
+  padding: 9px 14px;
+  cursor: pointer;
+}
+
+.filed-notice {
+  display: block;
+  margin-bottom: 10px;
+  font: 13px/1.4 'Segoe UI',sans-serif;
+  color: #4b614f;
+}
+
+body:not(.on-investigation) .shift, body:not(.on-investigation) .case-folder {
+  display: none;
+}
+
+body:not(.on-investigation) tw-story {
+  grid-column: 1;
+  margin-inline: auto;
+  max-width: 790px;
+}
+
+body.on-investigation {
+  grid-template-columns: 176px minmax(0,760px) 352px;
+  column-gap: clamp(16px,2vw,30px);
+}
+
+.case-folder {
+  grid-column: 3;
+  grid-row: 1;
+  position: sticky;
+  top: 96px;
+  max-height: calc(100dvh - 108px);
+  overflow: auto;
+  scrollbar-width: thin;
+  border-top: 2px solid #657a6b;
+  padding: 16px 18px;
+  color: #30483e;
+  font: 14px/1.45 'Segoe UI',sans-serif;
+}
+
+.case-folder h2 {
+  font: 22px/1.25 Georgia,serif;
+  color: #24483c;
+  margin: 0 0 12px;
+}
+
+.evidence-files summary {
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.evidence-files details p {
+  margin: 5px 0 12px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.shift-time {
+  font: 600 21px/1.3 Consolas,monospace;
+}
+
+.time-caption {
+  display: block;
+  margin-top: 8px;
+  color: #546759;
+  font-size: 12px;
+}
+
+.activity li {
+  position: relative;
+  padding-left: 10px;
+  border-left: 1px solid #b8c1b3;
+  margin: 0;
+  padding-block: 4px;
+}
+
+.activity li:before {
+  content: '';
+  position: absolute;
+  left: -3px;
+  top: 11px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #897541;
+}
+
+@media (min-width:800px) and (max-width:1159px) {
+  body.on-investigation {
+    grid-template-columns: 166px minmax(0,720px);
+  }
+
+  .case-folder {
+    grid-column: 2;
+    grid-row: 2;
+    position: static;
+    max-height: none;
+  }
+
+}
+
+@media (max-width:799px) {
+  .case-folder {
+    position: static;
+    max-height: none;
+    max-width: 790px;
+    margin: 16px auto;
+  }
+
+  .shift .time-caption {
+    display: none;
+  }
+
+  .shift .activity li {
+    padding-left: 9px;
+  }
+
+}
+
+/* A passage must use the same formatting context on its first and final frames. */
+tw-story > tw-transition-container.transition-in,
+tw-passage > tw-transition-container.transition-in {
+  display: contents !important;
+  animation: none !important;
+}
+
+tw-story > .transition-out {
+  display: none !important;
+}
+
+tw-passage.transition-in {
+  animation: none !important;
+}
+
+.epilogue-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: stretch;
+  margin-top: 18px;
+}
+
+.epilogue-controls tw-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px solid #254a41;
+  cursor: pointer;
+  background: transparent;
+  color: #254a41;
+  font: 600 16px/1.4 'Segoe UI',sans-serif;
+}
+
+.epilogue-controls tw-link:after {
+  content: none;
+}
+
+.epilogue-controls tw-link:hover {
+  background: #e5e9df;
+  color: #193c37;
+}</style><script role="script" id="twine-user-script" type="text/twine-javascript">(() => {
+  const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+  const rail = document.createElement('aside');
+  rail.className = 'shift';
+  rail.setAttribute('aria-label', 'Employee shift log');
+  rail.innerHTML =
+    '<strong>Shift log</strong>' +
+    '<div class="week"></div>' +
+    '<h2></h2>' +
+    '<span class="time-caption">Current time</span>' +
+    '<div class="shift-time"></div>' +
+    '<progress max="630" value="0" aria-label="Workday elapsed"></progress>' +
+    '<dl>' +
+    '<dt>Clock in</dt><dd></dd>' +
+    '<dt>Clock out</dt><dd></dd>' +
+    '<dt>Actions left</dt><dd></dd>' +
+    '</dl>' +
+    '<section class="activity" hidden><h3>Activity log</h3><ol></ol></section>';
+  const calendar = days.map(day => {
+    const cell = document.createElement('span');
+    cell.textContent = day.slice(0, 3);
+    rail.querySelector('.week').append(cell);
+    return cell;
+  });
+  document.body.prepend(rail);
+  function formatTime(minutes) {
+    const hours = Math.floor(minutes / 60);
+    return (hours % 12 || 12) + ':' + String(minutes % 60).padStart(2, '0') + (hours < 12 ? ' AM' : ' PM');
+  }
+  const progress = rail.querySelector('progress');
+  let progressDay;
+  let targetMinutes;
+  let fillFrame;
+  function updateProgress(day, minutes) {
+    const target = Math.max(0, Math.min(progress.max, minutes - 390));
+    if (day === progressDay && target === targetMinutes) return;
+    cancelAnimationFrame(fillFrame);
+    const from = progress.value;
+    const animate = day === progressDay && target > from &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    progressDay = day;
+    targetMinutes = target;
+    if (!animate) {
+      progress.value = target;
+      return;
+    }
+    const duration = target === progress.max ? 2200 : 1100;
+    const start = performance.now();
+    function fill(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      progress.value = from + (target - from) * t * (2 - t);
+      if (t < 1) fillFrame = requestAnimationFrame(fill);
+    }
+    fillFrame = requestAnimationFrame(fill);
+  }
+  let lastState;
+  function refresh() {
+    const state = Array.from(document.querySelectorAll('tw-passage .log-state')).pop();
+    if (!state || state === lastState) return;
+    lastState = state;
+    const day = state.dataset.day;
+    const minutes = Number(state.querySelector('i').textContent);
+    const ended = minutes === 1020;
+    rail.querySelector('h2').textContent = day || 'Off duty';
+    rail.querySelector('.shift-time').textContent = minutes ? formatTime(minutes) : '—';
+    updateProgress(day, minutes);
+    const [clockIn, clockOut, actionsLeft] = rail.querySelectorAll('dd');
+    const remaining = state.querySelector('b').textContent;
+    clockIn.textContent = minutes ? '6:30 AM' : '—';
+    clockOut.textContent = ended ? '5:00 PM' : minutes ? 'On duty' : '—';
+    actionsLeft.hidden = !minutes || !remaining;
+    actionsLeft.previousElementSibling.hidden = actionsLeft.hidden;
+    actionsLeft.textContent = minutes ? remaining : '—';
+    const entries = [];
+    for (const entry of state.querySelectorAll('small')) {
+      const [minute, label] = entry.textContent.split('|');
+      const row = document.createElement('li');
+      const stamp = document.createElement('time');
+      stamp.textContent = formatTime(Number(minute));
+      row.append(stamp, document.createTextNode(label));
+      entries.push(row);
+    }
+    rail.querySelector('.activity ol').replaceChildren(...entries);
+    rail.querySelector('.activity').hidden = entries.length === 0;
+    calendar.forEach((cell, index) => {
+      const current = days[index] === day;
+      const done = index < days.indexOf(day) || current && ended;
+      cell.className = done ? 'completed' : '';
+      cell.setAttribute('aria-current', current ? 'date' : 'false');
+      cell.title = days[index] + (done ? ' (completed)' : '');
+    });
+  }
+  new MutationObserver(refresh).observe(document.body, { childList: true, subtree: true });
+  refresh();
+})();
+
+(() => {
+  const records = [
+    [
+      "Oliver Green’s statement",
+      "Oliver Green (Driver):\n\n\"The car went around my stopped bus while two kids were crossing, and it's the second time this semester.\"\n\n\"Luckily, both kids noticed the car and stopped before it passed them. It could have been a lot worse.\"\n\n\"I shouldn't have to worry about whether a car is going to stop every time I pick up a student.\""
+    ],
+    [
+      "Route 14 dashcam footage",
+      "Oliver shows you the dashcam footage of the incident and gives you a copy for your investigation."
+    ],
+    [
+      "Jennifer Sutton’s statement",
+      "Jennifer Sutton (Parent):\n\n\"We already heard about what happened this morning. Someone mentioned it in our parents' group chat, and now everyone is worried.\"\n\n\"My child gets on that bus every morning. How am I supposed to feel comfortable sending them to school when this keeps happening?\"\n\n\"We were told that Waymo had fixed the problem, but here we are again.\"\n\n\"What are the next steps? Are we supposed to just wait until something serious happens?\""
+    ],
+    [
+      "Call with Jordan Pike",
+      "Jordan Pike (Waymo):\n\n\"We are aware of the incident this morning and are currently looking into it.\"\n\n\"Our software update has been effective in most cases. Unfortunately, there are still some situations where the vehicle may not respond as intended.\"\n\n\"We would be happy to provide you with some of our internal data to help with your investigation. However, there is some paperwork you would need to sign before we can share that information.\"\n\n\"We can go over the paperwork at our meeting tomorrow.\""
+    ],
+    [
+      "Email from Natalie Walsh",
+      "From: Natalie Walsh\n\nSubject: Concerns About Potential Waymo Restrictions\n\nGood morning,\n\nI heard about the incident involving the school bus this morning. As a parent, I completely understand why other families are concerned.\n\nI’m writing because my family depends on those rides.\n\nMy son has a disability and relies on Waymo to get to his therapy appointments. Our family does not always have access to a car, and Waymo has made transportation much easier for us.\n\nIf these vehicles are taken off the roads, I don't know how we will consistently get him to his appointments.\n\nI understand that children's safety needs to come first, but I hope you will also consider families like mine when making your decision.\n\nThank you,\n\nNatalie Walsh"
+    ],
+    [
+      "State incident report",
+      "State Traffic Incident Report\n\nLocation: Green Lake Bus Stop\n\nVehicle Operator: Waymo\n\nIncident Type: Passing a stopped school bus\n\nInjuries Reported: None\n\nDriver's Name: Required\n\nYou enter Waymo as the vehicle operator and attach a note explaining that the vehicle was operating autonomously."
+    ],
+    [
+      "Confidentiality agreement",
+      "Jordan offers to share Waymo’s internal review summary if you sign a confidentiality agreement.\n\nYou have agreed to Waymo's confidentiality terms."
+    ],
+    [
+      "Restricted Incident Review Summary",
+      "Restricted material. The agreement covers Waymo’s internal records. You can still share evidence the district collects itself, make safety recommendations, and file any report required by law.\n\nAdditional encounters involving stopped school buses remained under review after the software change. For each encounter, reviewers compare the recorded scene with the system’s classification of the bus and its signals. They then examine the vehicle’s recorded movement to see how it responded.\n\nThe review has not established why the vehicles continued in each encounter. The available material does not establish whether the same circumstances explain the different reports."
+    ],
+    [
+      "Public meeting testimony",
+      "Two parents said they first learned about the incident through a parent group chat. Neither saw the vehicle pass. This note documents how the information reached them."
+    ],
+    [
+      "Preliminary collision entry",
+      "The responding officer supplied an incident reference and an intake entry identifying the vehicles and damage at the point of contact. No determination of fault was recorded."
+    ],
+    [
+      "Shopkeeper’s statement",
+      "The witness heard braking and saw where the vehicles stopped. The witness did not see the start of either maneuver."
+    ],
+    [
+      "Incident desk acknowledgment",
+      "Jordan confirmed that the incident desk opened a review file and retained the scene recording. The district did not receive the recording or a finding about fault."
+    ],
+    [
+      "Backup ride planning note",
+      "Staff must confirm someone families can call to book a ride, pickup accessibility and arrival time before relying on an alternative ride. Advance reservations cannot cover every last-minute disruption."
+    ]
+  ];
+  document.addEventListener('click', event => {
+    const cancel = event.target.closest('.cancel-restart');
+    if (cancel) {
+      const menu = cancel.closest('details');
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  const rail = document.createElement('aside');
+  rail.className = 'case-folder';
+  rail.setAttribute('aria-label', 'Collected evidence');
+  rail.innerHTML = '<h2>Evidence</h2><div class="evidence-files"></div>';
+  document.body.append(rail);
+  const folder = rail.querySelector('.evidence-files');
+  let displayedRecordIds;
+  function refreshFolder() {
+    const index = Array.from(document.querySelectorAll('tw-passage .earned-records')).pop();
+    if (!index) return;
+    const active = !!index.closest('tw-passage').querySelector('.investigation-active');
+    document.body.classList.toggle('on-investigation', active);
+    const earned = Array.from(index.querySelectorAll('i'));
+    const key = earned.map(entry => entry.dataset.file).join(',');
+    if (key === displayedRecordIds) return;
+    displayedRecordIds = key;
+    const opened = new Set(
+      Array.from(folder.querySelectorAll('details[open]'), file => file.dataset.file)
+    );
+    folder.replaceChildren();
+    if (!earned.length) folder.textContent = 'No evidence filed yet.';
+    for (const entry of earned) {
+      const [title, contents] = records[Number(entry.dataset.file)];
+      const file = document.createElement('details');
+      file.dataset.file = entry.dataset.file;
+      file.open = opened.has(entry.dataset.file);
+      const label = document.createElement('summary');
+      label.textContent = title;
+      file.append(label);
+      for (const paragraph of contents.split(/\n\s*\n/)) {
+        const text = document.createElement('p');
+        text.textContent = paragraph.trim();
+        file.append(text);
+      }
+      folder.append(file);
+    }
+  }
+  new MutationObserver(refreshFolder).observe(document.body, { childList: true, subtree: true });
+  refreshFolder();
+})();</script><tw-tag name="header" color="blue"></tw-tag><tw-passagedata pid="1" name="About" tags="" position="650,100" size="100,100">&lt;h1&gt;About the Project&lt;/h1&gt;\
+&lt;h3&gt;Waymo &amp; the Stopped School Bus&lt;/h3&gt;\
 This interactive story is inspired by real incidents involving Waymo autonomous vehicles passing stopped school buses.
 
 You play as a school district transportation safety director who must balance children&#39;s safety, public trust, corporate accountability, and transportation accessibility.
 
-The goal of this game is to explore the ethical challenges surrounding autonomous vehicles and who has the authority to decide what level of risk is acceptable.
+By Friday, the city council wants to know what you think should happen at school bus stops.
 
-Although inspired by real events, the characters, conversations, and decisions in this game are fictional.
-
-&lt;h3&gt;Created By&lt;/h3&gt;
+Although inspired by real events, the characters, conversations, and decisions in this game are fictional.\
+&lt;h3&gt;Created By&lt;/h3&gt;\
 Srineet Manikonda
 Sebastian Garrafa
 
-[[Back to Main Menu-&gt;Start]]</tw-passagedata><tw-passagedata pid="2" name="Instructions" tags="" position="800,450" size="100,100">&lt;h1&gt;How to Play&lt;/h1&gt;
-
-&lt;h3&gt;Game Mechanics&lt;/h3&gt;
-
-&lt;ul&gt;
-    &lt;li&gt;The game takes place over five days, Monday through Friday.&lt;/li&gt;
-    &lt;li&gt;You have three actions available each day.&lt;/li&gt;
-    &lt;li&gt;Each action uses one of your available opportunities.&lt;/li&gt;
-    &lt;li&gt;Unused opportunities may become unavailable as the story progresses.&lt;/li&gt;
-&lt;/ul&gt;
-
-&lt;h3&gt;Your Choices Matter&lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Back to Main Menu-&gt;Start]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;&quot;&gt;\
+    &lt;i&gt;&lt;/i&gt;\
+    &lt;b&gt;&lt;/b&gt;\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="2" name="Instructions" tags="" position="500,250" size="100,100">&lt;h1&gt;How to Play&lt;/h1&gt;\
+&lt;h3&gt;Game Mechanics&lt;/h3&gt;\
+&lt;ul&gt;\
+    &lt;li&gt;The game takes place over five days, Monday through Friday.&lt;/li&gt;\
+    &lt;li&gt;Choose three actions each day through Thursday. On Friday, make one recommendation.&lt;/li&gt;\
+    &lt;li&gt;Once you finish a day, you can’t go back for an interview or a record you missed.&lt;/li&gt;\
+&lt;/ul&gt;\
+&lt;h3&gt;Your Choices Matter&lt;/h3&gt;\
 Your decisions influence the information you receive, your relationships with others, and the options available to you later.
 
-There is no perfect ending. Every decision comes with benefits and consequences.
+You’ll have to explain your recommendation using the evidence you collected.
 
-[[Begin Investigation-&gt;Introduction]]
+(t8n-arrive:&quot;instant&quot;)[[Begin Investigation-&gt;Introduction]]
 
-[[Back to Main Menu-&gt;Start]]</tw-passagedata><tw-passagedata pid="3" name="Introduction" tags="" position="800,575" size="100,100">(set: $evidence to 0)
+(t8n-arrive:&quot;instant&quot;)[[Back to Main Menu-&gt;Start]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;&quot;&gt;\
+    &lt;i&gt;&lt;/i&gt;\
+    &lt;b&gt;&lt;/b&gt;\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="3" name="Introduction" tags="" position="500,400" size="100,100">(set: $evidence to 0)
 (set: $parentTrust to 0)
 (set: $companyAccess to 0)
 (set: $mobilityImpact to 0)
-(set: $signedAgreement to false)
-
-&lt;h1&gt;Introduction&lt;/h1&gt;
-
+(set: $signedAgreement to false)\
+&lt;h1&gt;Introduction&lt;/h1&gt;\
 You are the transportation safety director of a school district in Texas.
 
 Over the past several months, Waymo&#39;s autonomous vehicles have repeatedly passed stopped school buses.
 
-Three weeks ago, Waymo announced a software update intended to fix the issue. The district hoped the problem was behind them.
-
-That hope wouldn&#39;t last long.
+Three weeks ago, Waymo announced a software update. District staff hoped vehicles would now stop for the buses.
 
 The city council expects you to deliver a recommendation by Friday regarding the continued operation of Waymo vehicles around school buses.
 
@@ -70,151 +1005,205 @@ Although you are responsible for student safety, you do not have the authority t
 
 Your recommendation could influence what happens next.
 
-[[Begin Monday-&gt;Monday Intro]]</tw-passagedata><tw-passagedata pid="4" name="Monday Actions" tags="" position="825,825" size="100,100">&lt;h1&gt; Monday &lt;/h1&gt;
-&lt;h3&gt; Transportiaon Safety Office &lt;/h3&gt;
+(t8n-arrive:&quot;instant&quot;)[[Begin Monday-&gt;Monday Intro]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;&quot;&gt;\
+    &lt;i&gt;&lt;/i&gt;\
+    &lt;b&gt;&lt;/b&gt;\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="4" name="Monday Actions" tags="" position="500,700" size="100,100">(if: $monClock &lt; 412)[\
+    (set: $monClock to 412)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Incident call&quot;))\
+]\
+&lt;h1&gt; Monday &lt;/h1&gt;\
+&lt;h3&gt; Transportation Safety Office &lt;/h3&gt;\
+&lt;div class=&quot;choices&quot;&gt;\
+    (if: $MondayActionsRemaining &gt; 0)[
+        Investigation tasks left today: $MondayActionsRemaining. \
+        &lt;p&gt;What do you want to do?&lt;/p&gt;
 
-(if: $MondayActionsRemaining &gt; 0)[
-You only have time for $MondayActionsRemaining things today.
+        (if: not $metBusDriver)[
+            (t8n-arrive:&quot;instant&quot;)[[Meet Route 14 driver Oliver Green and get his dashcam footage-&gt;MondayDriver]]
+        ]
 
-What do you want to do?
+        (if: not $contactedWaymo)[
+            (t8n-arrive:&quot;instant&quot;)[[Call Jordan Pike, Waymo&#39;s Liaison-&gt;MondayLiaison]]
+        ]
 
-(if: not $metBusDriver)[
-    [[Meet Route 14 driver Oliver Green and get his dashcam footage-&gt;MondayDriver]]
-]
+        (if: not $metParent)[
+            (t8n-arrive:&quot;instant&quot;)[[Talk to Jennifer Sutton, a parent at the Green Lake stop-&gt;MondayStop]]
+        ]
 
-(if: not $contactedWaymo)[
-    [[Call Jordan Pike, Waymo&#39;s Liaison-&gt;MondayLiaison]]
-]
+        (if: not $readEmail)[
+            (t8n-arrive:&quot;instant&quot;)[[Read an email from Natalie Walsh, whose son relies on Waymo to get to therapy-&gt;MondayEmail]]
+        ]
 
-(if: not $metParent)[
-    [[Talk to Jennifer Sutton, a parent at the Green Lake stop-&gt;MondayStop]]
-]
+        (if: not $filedReport)[
+            (t8n-arrive:&quot;instant&quot;)[[File a Report-&gt;MondayReport]]
 
-(if: not $readEmail)[
-    [[Read an email from Natalie Walsh, whose son relies on Waymo to get to therapy-&gt;MondayEmail]]
-]
+        ]
+    ]
+    (else:)[
 
-(if: not $filedReport)[
-    [[File a Report-&gt;MondayReport]]
+Your three investigation tasks are complete. You’ll spend the rest of your shift on administrative work, reviewing the evidence, and preparing for Tuesday.  
 
-]
-]
-(else:)[
-
-Thats all for today.  
-
-[[End Monday -&gt;Monday End]]
-]</tw-passagedata><tw-passagedata pid="5" name="Monday End" tags="" position="700,1075" size="100,100">&lt;h1&gt;End of Monday&lt;/h1&gt;
-&lt;h3&gt;5:00 PM | Transportation Safety Office&lt;/h3&gt;
-
-As the workday comes to an end, you sit at your desk and review your notes from today&#39;s investigation. 
-
-&lt;hr&gt;
-
-&lt;h3&gt;Investigation Summary&lt;/h3&gt;
-
-(if: $metBusDriver)[
-- Obtained Oliver Green&#39;s statement and dashcam footage of the incident.
-]
-
-(if: $contactedWaymo)[
-- Spoke with Jordan Pike about Waymo&#39;s software update and its offer to share internal data.
-]
-
-(if: $metParent)[
-- Heard Jennifer Sutton&#39;s concerns about student safety and the parents&#39; demands for action.
-]
-
-(if: $readEmail)[
-- Learned about Natalie&#39;s situation and how restricting Waymo could affect her family.
-]
-
-(if: $filedReport)[
-- Completed a state incident report and discovered issues with reporting autonomous vehicle incidents.
-]
-
-&lt;hr&gt;
-
+        (t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Monday End]]
+    ]\
+&lt;/div&gt;\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="5" name="Monday End" tags="" position="500,1000" size="100,100">(if: $monClock &lt; 1020)[\
+    (set: $monClock to 1020)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Clock out&quot;))\
+]\
+&lt;h1&gt;End of Monday&lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;5:00 PM&lt;/time&gt;\
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;\
+&lt;/h3&gt;\
+As the workday comes to an end, you sit at your desk and review your notes from today&#39;s investigation.\
+&lt;hr&gt;\
+&lt;h3&gt;Investigation Summary&lt;/h3&gt;\
+&lt;ul class=&quot;summary-list&quot;&gt;\
+    (if: $metBusDriver)[\
+        &lt;li&gt;Obtained Oliver Green&#39;s statement and dashcam footage of the incident.&lt;/li&gt;\
+    ]\
+    (if: $contactedWaymo)[\
+        &lt;li&gt;Spoke with Jordan Pike about Waymo&#39;s software update and its offer to share internal data.&lt;/li&gt;\
+    ]\
+    (if: $metParent)[\
+        &lt;li&gt;Heard Jennifer Sutton&#39;s concerns about student safety and the parents&#39; demands for action.&lt;/li&gt;\
+    ]\
+    (if: $readEmail)[\
+        &lt;li&gt;Learned about Natalie&#39;s situation and how restricting Waymo could affect her family.&lt;/li&gt;\
+    ]\
+    (if: $filedReport)[\
+        &lt;li&gt;Saved the incident report with a note explaining why there was no driver to name.&lt;/li&gt;\
+    ]\
+&lt;/ul&gt;\
+&lt;hr&gt;\
 You shut down your computer, gather your belongings, and head home.
 
-There are still questions left unanswered.
+You’ll meet with Waymo in the morning.
 
 &lt;i&gt;Four days remaining.&lt;/i&gt;
 
-[[Continue to Tuesday-&gt;Tuesday Intro]]</tw-passagedata><tw-passagedata pid="6" name="Monday Intro" tags="" position="825,700" size="100,100">(set: $MondayActionsRemaining to 3)
-(set: $metBusDriver to false)
-(set: $contactedWaymo to false)
-(set: $metParent to false)
-(set: $readEmail to false)
-(set: $filedReport to false)
-&lt;h1&gt; Monday Morning &lt;/h1&gt;
-&lt;h3&gt; 6:30 AM | Transporation Saftey Office &lt;/h3&gt;
+(t8n-arrive:&quot;instant&quot;)[[Continue to Tuesday-&gt;Tuesday Intro]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="6" name="Monday Intro" tags="" position="500,550" size="100,100">(if: $monClock is 0)[\
+    (set: $MondayActionsRemaining to 3)\
+    (set: $metBusDriver to false)\
+    (set: $contactedWaymo to false)\
+    (set: $metParent to false)\
+    (set: $readEmail to false)\
+    (set: $filedReport to false)\
+    (set: $monClock to 390)\
+    (set: $monLog to (a:&quot;390|Clock in&quot;))\
+]\
+&lt;h1&gt; Monday Morning &lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;6:30 AM&lt;/time&gt;\
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;\
+&lt;/h3&gt;\
+You set your coffee on your desk and open your inbox. 
 
-You arrive at your office, set your coffee on your desk, and open your email. 
+You check your schedule for the day.\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;6:52 AM&lt;/time&gt;\
+    &lt;span&gt;Incoming Phone Call&lt;/span&gt;\
+&lt;/h3&gt;\
+Your phone rings. It’s one of the school district’s bus drivers. 
 
-You begin checking your emails and reviewing your schedule. 
+Oliver Green, who drives Route 14, says a Waymo just passed his stopped bus at Green Lake while two children were crossing. 
 
-&lt;h3&gt;  6:52 AM | Incomiing Phone Call &lt;/h3&gt;
+Neither child was hurt. 
 
-Your phone rings. Its one of the school districts bus drivers. 
+You thank Oliver for calling and hang up. 
 
-Route 14 Bus Driver Oliver Green reports that a Waymo just went around a stopped school bus at Green Lake while kids were crossing. 
+It’s been only three weeks since Waymo announced its software update. 
 
-Thankfully no one was hurt. 
+You set your schedule aside. You need to find out what happened at Green Lake. 
 
-You thank the driver for reporting the incident and hang up. 
-
-Its been only three week since Waymo announced its software update. 
-
-You take a sip of your coffee and start to wonder whether that issue was actually fixed. It looks like your plans have changed for today. 
-
-[[Start your investigation -&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="7" name="MondayDriver" tags="" position="825,950" size="100,100">(set: $evidence to $evidence +1)
-(set: $MondayActionsRemaining to $MondayActionsRemaining - 1)
-(set: $metBusDriver to true)
-
-&lt;h1&gt; Monday &lt;/h1&gt;
-&lt;h3&gt; Meeting with Oliver Green | Route 14 Bus Driver &lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Start your investigation -&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="7" name="MondayDriver" tags="" position="200,850" size="100,100">(if: not $metBusDriver and $MondayActionsRemaining &gt; 0)[\
+    (set: $evidence to $evidence +1)\
+    (set: $MondayActionsRemaining to $MondayActionsRemaining - 1)\
+    (set: $metBusDriver to true)\
+    (set: $monClock to $monClock + 85)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Driver interview&quot;))\
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence · 2 records&lt;/span&gt;\
+]\
+&lt;h1&gt; Monday &lt;/h1&gt;\
+&lt;h3&gt; Meeting with Oliver Green | Route 14 Bus Driver &lt;/h3&gt;\
 You leave your office and head to the school district&#39;s bus depot to meet with Oliver Green. You find him standing beside his bus after finishing his morning route.
 
-You ask him to give a statement about what happened earlier this morning
+You ask him to describe what he saw.
 
-&lt;hr&gt;
-
-&lt;b&gt;Oliver Green (Driver):&lt;/b&gt;
+&lt;div class=&quot;record interview&quot;&gt;\
+    &lt;b&gt;Oliver Green (Driver):&lt;/b&gt;
 
 &quot;The car went around my stopped bus while two kids were crossing, and it&#39;s the second time this semester.&quot;
 
 &quot;Luckily, both kids noticed the car and stopped before it passed them. It could have been a lot worse.&quot;
 
-&quot;I shouldn&#39;t have to worry about whether a car is going to stop every time I pick up a student.&quot;
-
-&lt;hr&gt;
+    &quot;I shouldn&#39;t have to worry about whether a car is going to stop every time I pick up a student.&quot;\
+&lt;/div&gt;
 Oliver shows you the dashcam footage of the incident and gives you a copy for your investigation.
 
 You thank Oliver for his time and head back to your office.
 
-
-[[Return to Office-&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="8" name="MondayEmail" tags="" position="825,1075" size="100,100">(set: $mobilityImpact to $mobilityImpact +1)
-(set: $MondayActionsRemaining to $MondayActionsRemaining - 1)
-(set: $readEmail to true)
-
-&lt;h1&gt;Monday&lt;/h1&gt;
-&lt;h3&gt;Email from Natalie Walsh&lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="8" name="MondayEmail" tags="" position="650,850" size="100,100">(if: not $readEmail and $MondayActionsRemaining &gt; 0)[\
+    (set: $mobilityImpact to $mobilityImpact +1)\
+    (set: $MondayActionsRemaining to $MondayActionsRemaining - 1)\
+    (set: $readEmail to true)\
+    (set: $monClock to $monClock + 25)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Parent email reviewed&quot;))\
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence&lt;/span&gt;\
+]\
+&lt;h1&gt;Monday&lt;/h1&gt;\
+&lt;h3&gt;Email from Natalie Walsh&lt;/h3&gt;\
 You open your inbox and notice an email from a parent in the school district.
 
-&lt;hr&gt;
-
-&lt;b&gt;From:&lt;/b&gt; Natalie Walsh
+&lt;div class=&quot;record email&quot;&gt;\
+    &lt;b&gt;From:&lt;/b&gt;\
+     Natalie Walsh
 &lt;br&gt;
-&lt;b&gt;Subject:&lt;/b&gt; Concerns About Potential Waymo Restrictions
+    &lt;b&gt;Subject:&lt;/b&gt;\
+     Concerns About Potential Waymo Restrictions
 
 Good morning,
 
 I heard about the incident involving the school bus this morning. As a parent, I completely understand why other families are concerned.
 
-However, I wanted to share a different perspective.
+I’m writing because my family depends on those rides.
 
 My son has a disability and relies on Waymo to get to his therapy appointments. Our family does not always have access to a car, and Waymo has made transportation much easier for us.
 
@@ -224,29 +1213,36 @@ I understand that children&#39;s safety needs to come first, but I hope you will
 
 Thank you,
 &lt;br&gt;
-Natalie Walsh
+    Natalie Walsh\
+&lt;/div&gt;
 
-&lt;hr&gt;
+You mark the part about getting to therapy.
 
-You finish reading the email and make a note of Natalie&#39;s concerns.
-
-Restricting Waymo could have consequences beyond the school bus stops.
-
-
-[[Return to Office-&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="9" name="MondayLiaison" tags="" position="950,950" size="100,100">(set: $companyAccess to $companyAccess +1)
-(set: $MondayActionsRemaining to $MondayActionsRemaining - 1)
-(set: $contactedWaymo to true)
-
-&lt;h1&gt;Monday&lt;/h1&gt;
-&lt;h3&gt;Phone Call with Jordan Pike | Waymo Liaison&lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="9" name="MondayLiaison" tags="" position="350,850" size="100,100">(if: not $contactedWaymo and $MondayActionsRemaining &gt; 0)[\
+    (set: $companyAccess to $companyAccess +1)\
+    (set: $MondayActionsRemaining to $MondayActionsRemaining - 1)\
+    (set: $contactedWaymo to true)\
+    (set: $monClock to $monClock + 35)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Waymo liaison call&quot;))\
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence&lt;/span&gt;\
+]\
+&lt;h1&gt;Monday&lt;/h1&gt;\
+&lt;h3&gt;Phone Call with Jordan Pike | Waymo Liaison&lt;/h3&gt;\
 You return to your desk and call Jordan Pike, Waymo&#39;s community liaison.
 
 You explain what happened this morning and ask why these incidents are still occurring after the software update.
 
-&lt;hr&gt;
-
-&lt;b&gt;Jordan Pike (Waymo):&lt;/b&gt;
+&lt;div class=&quot;record call&quot;&gt;\
+    &lt;b&gt;Jordan Pike (Waymo):&lt;/b&gt;
 
 &quot;We are aware of the incident this morning and are currently looking into it.&quot;
 
@@ -254,67 +1250,83 @@ You explain what happened this morning and ask why these incidents are still occ
 
 &quot;We would be happy to provide you with some of our internal data to help with your investigation. However, there is some paperwork you would need to sign before we can share that information.&quot;
 
-&quot;We can discuss more about this in our meeting tommorrow&quot;
-&lt;hr&gt;
+    &quot;We can go over the paperwork at our meeting tomorrow.&quot;\
+&lt;/div&gt;
 
 You thank Jordan for his time and end the call.
 
 You make a note of the meeting for tomorrow.
 
-
-[[Return to Office-&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="10" name="MondayReport" tags="" position="950,1075" size="100,100">(set: $MondayActionsRemaining to $MondayActionsRemaining - 1)
-(set: $filedReport to true)
-
-&lt;h1&gt;Monday&lt;/h1&gt;
-&lt;h3&gt;Filing a State Incident Report&lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="10" name="MondayReport" tags="" position="800,850" size="100,100">(if: not $filedReport and $MondayActionsRemaining &gt; 0)[\
+    (set: $MondayActionsRemaining to $MondayActionsRemaining - 1)\
+    (set: $filedReport to true)\
+    (set: $monClock to $monClock + 50)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Incident report saved&quot;))\
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence&lt;/span&gt;\
+]\
+&lt;h1&gt;Monday&lt;/h1&gt;\
+&lt;h3&gt;Filing a State Incident Report&lt;/h3&gt;\
 You open the state&#39;s incident reporting portal to officially document this morning&#39;s school bus violation.
 
-&lt;hr&gt;
+&lt;div class=&quot;record report&quot;&gt;\
+    &lt;b&gt;State Traffic Incident Report&lt;/b&gt;
 
-&lt;b&gt;State Traffic Incident Report&lt;/b&gt;
+    &lt;b&gt;Location:&lt;/b&gt;\
+     Green Lake Bus Stop
 
-&lt;b&gt;Location:&lt;/b&gt; Green Lake Bus Stop
+    &lt;b&gt;Vehicle Operator:&lt;/b&gt;\
+     Waymo
 
-&lt;b&gt;Vehicle Operator:&lt;/b&gt; Waymo
+    &lt;b&gt;Incident Type:&lt;/b&gt;\
+     Passing a stopped school bus
 
-&lt;b&gt;Incident Type:&lt;/b&gt; Passing a stopped school bus
+    &lt;b&gt;Injuries Reported:&lt;/b&gt;\
+     None
 
-&lt;b&gt;Injuries Reported:&lt;/b&gt; None
+    &lt;b&gt;Driver&#39;s Name:&lt;/b&gt;\
+     Required\
+&lt;/div&gt;
 
-&lt;b&gt;Driver&#39;s Name:&lt;/b&gt; Required
-
-&lt;hr&gt;
-
-You stop filling out the form.
-
-There was no driver.
-
-The reporting system assumes that a human was operating the vehicle, but that was not the case.
-
-Who should be listed as the driver? The company? The software developer? The vehicle itself?
+You stop at the driver’s name. The form expects a person, and there was nobody behind the wheel.
 
 You enter Waymo as the vehicle operator and attach a note explaining that the vehicle was operating autonomously.
 
 You save the report for further review.
 
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="11" name="MondayStop" tags="" position="500,850" size="100,100">(if: not $metParent and $MondayActionsRemaining &gt; 0)[\
+    (set: $parentTrust to $parentTrust +1)\
+    (set: $MondayActionsRemaining to $MondayActionsRemaining - 1)\
+    (set: $metParent to true)\
+    (set: $monClock to $monClock + 65)\
+    (set: $monLog to $monLog + (a:(str:$monClock)+&quot;|Parent interview&quot;))\
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence&lt;/span&gt;\
+]\
+&lt;h1&gt;Monday&lt;/h1&gt;\
+&lt;h3&gt;Meeting with Jennifer Sutton | Green Lake Parent&lt;/h3&gt;\
+You arrange a meeting with Jennifer Sutton, a parent whose child takes the bus from the Green Lake stop.
 
+Before you can explain the situation, Jennifer begins speaking.
 
-
-[[Return to Office-&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="11" name="MondayStop" tags="" position="700,950" size="100,100">(set: $parentTrust to $parentTrust +1)
-(set: $MondayActionsRemaining to $MondayActionsRemaining - 1)
-(set: $metParent to true)
-
-&lt;h1&gt;Monday&lt;/h1&gt;
-&lt;h3&gt;Meeting with Jenifer Sutton | Green Lake Parent&lt;/h3&gt;
-
-You arrange a meeting with Jenifer Sutton, a parent whose child takes the bus from the Green Lake stop.
-
-Before you can explain the situation, Jenifer begins speaking.
-
-&lt;hr&gt;
-
-&lt;b&gt;Jenifer Sutton (Parent):&lt;/b&gt;
+&lt;div class=&quot;record interview&quot;&gt;\
+    &lt;b&gt;Jennifer Sutton (Parent):&lt;/b&gt;
 
 &quot;We already heard about what happened this morning. Someone mentioned it in our parents&#39; group chat, and now everyone is worried.&quot;
 
@@ -322,90 +1334,1570 @@ Before you can explain the situation, Jenifer begins speaking.
 
 &quot;We were told that Waymo had fixed the problem, but here we are again.&quot;
 
-&quot;What are the next steps? Are we supposed to just wait until something serious happens?&quot;
-
-&lt;hr&gt;
+    &quot;What are the next steps? Are we supposed to just wait until something serious happens?&quot;\
+&lt;/div&gt;
 
 You explain that the district is investigating the incident and that you will be delivering a recommendation on Friday.
 
-Jenifer thanks you for meeting with her but makes it clear that the parents expect more than just reassurance.
+Jennifer thanks you for meeting with her but makes it clear that the parents expect more than just reassurance.
 
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Monday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Monday&quot;&gt;\
+    &lt;i&gt;$monClock&lt;/i&gt;\
+    &lt;b&gt;$MondayActionsRemaining&lt;/b&gt;\
+    (if: $monLog is an array)[\
+        (for: each _entry,...$monLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="12" name="Navigation" tags="header" position="650,250" size="100,100">{
+&lt;div class=&quot;game-navbar&quot;&gt;
+    &lt;div class=&quot;navbar-inner&quot;&gt;
+        &lt;span class=&quot;game-brand&quot;&gt;GREEN LAKE CASEBOOK&lt;/span&gt;
 
-[[Return to Office-&gt;Monday Actions]]</tw-passagedata><tw-passagedata pid="12" name="Start" tags="" position="800,325" size="100,100">&lt;h1&gt;Waymo &amp; the Stopped School Bus&lt;/h1&gt;
+        &lt;div class=&quot;nav-links&quot;&gt;
 
-&lt;h3&gt;An Interactive Ethical Investigation&lt;/h3&gt;
+            &lt;details name=&quot;nav-menu&quot;&gt;
+                &lt;summary&gt;About&lt;/summary&gt;
+                &lt;div class=&quot;nav-panel&quot;&gt;
 
-How much risk is acceptable in the pursuit of technological progress?
+                    &lt;h3&gt;About the Project&lt;/h3&gt;
 
-Your decisions will determine what happens next.
+                    &lt;p&gt;Waymo &amp; the Stopped School Bus is an interactive story exploring the ethical questions surrounding autonomous vehicles and public safety.&lt;/p&gt;
 
-[[Start Game-&gt;Instructions]]
+                    &lt;p&gt;The story is inspired by real incidents, but its characters and events are fictional.&lt;/p&gt;
+                    &lt;p class=&quot;nav-small&quot;&gt;Created by Srineet Manikonda and Sebastian Garrafa.&lt;/p&gt;
+                    &lt;p class=&quot;nav-small&quot;&gt;COMP 380 · UNC-Chapel Hill&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/details&gt;
 
-[[About the Project-&gt;About]]</tw-passagedata><tw-passagedata pid="13" name="Tuesday Actions" tags="" position="700,1325" size="100,100">&lt;h1&gt;Tuesday&lt;/h1&gt;
-&lt;h3&gt;9:00 AM | Meeting with Waymo&lt;/h3&gt;
+            &lt;details name=&quot;nav-menu&quot;&gt;
+                &lt;summary&gt;Instructions&lt;/summary&gt;
+                &lt;div class=&quot;nav-panel&quot;&gt;
 
-(if: $actionsRemaining &gt; 0)[
+                    &lt;h3&gt;How to Play&lt;/h3&gt;
 
-You have time to ask $actionsRemaining more questions.
+                    &lt;p&gt;The investigation takes place over five days, Monday through Friday.&lt;/p&gt;
 
-(if: not $askedSoftware)[
-    [[Why are incidents still happening after the software update?-&gt;TuesdaySoftware]]
+                    &lt;p&gt;Choose three actions each day through Thursday. On Friday, make one recommendation. Choose carefully, because you cannot investigate everything.&lt;/p&gt;
+
+                    &lt;p&gt;Your decisions affect the evidence you collect, your relationships, and the choices available later.&lt;/p&gt;
+
+                    &lt;p&gt;There is no perfect ending.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/details&gt;
+
+            (if: (passage:)&#39;s name is not &quot;Start&quot;)[
+                &lt;details name=&quot;nav-menu&quot; class=&quot;restart-menu&quot;&gt;
+                    &lt;summary&gt;Restart&lt;/summary&gt;
+                    &lt;div class=&quot;nav-panel restart-panel&quot;&gt;
+
+                        &lt;h3&gt;Start over?&lt;/h3&gt;
+
+                        &lt;p&gt;Your progress and previous decisions will be lost.&lt;/p&gt;
+                        &lt;div class=&quot;restart-confirm&quot;&gt;
+                            &lt;button type=&quot;button&quot; class=&quot;cancel-restart&quot;&gt;Cancel&lt;/button&gt;
+                            (link: &quot;Yes, restart&quot;)[
+                                (restart:)
+                            ]
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/details&gt;
+            ]
+
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+}</tw-passagedata><tw-passagedata pid="13" name="Start" tags="" position="500,100" size="100,100">{
+&lt;div class=&quot;start-screen&quot;&gt;
+
+    &lt;div class=&quot;start-eyebrow&quot;&gt;
+        AN INTERACTIVE ETHICAL INVESTIGATION
+    &lt;/div&gt;
+
+    &lt;h1&gt;Waymo &amp; the&lt;br&gt;Stopped School Bus&lt;/h1&gt;
+
+    &lt;div class=&quot;start-line&quot;&gt;&lt;/div&gt;
+
+    &lt;p class=&quot;start-question&quot;&gt;
+        How much risk is acceptable in the pursuit of technological progress?
+    &lt;/p&gt;
+
+    &lt;p class=&quot;start-description&quot;&gt;
+        On Friday, the council wants your recommendation on what to do about driverless vehicles near school buses.
+    &lt;/p&gt;
+
+    &lt;div class=&quot;start-footer&quot;&gt;
+        COMP 380 · Technology, Ethics &amp; Culture
+    &lt;/div&gt;
+
+    &lt;div class=&quot;start-button&quot;&gt;
+        (t8n-arrive:&quot;instant&quot;)[[Begin Investigation-&gt;Instructions]]
+    &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;&quot;&gt;
+    &lt;i&gt;&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="14" name="Tuesday Actions" tags="" position="500,1300" size="100,100">(if: $tueClock &lt; 540)[\
+    (set: $tueClock to 540)\
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Waymo meeting&quot;))\
+]\
+&lt;h1&gt;Tuesday&lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;9:00 AM&lt;/time&gt;\
+    &lt;span&gt;Start of meeting with Waymo&lt;/span&gt;\
+&lt;/h3&gt;\
+&lt;div class=&quot;choices&quot;&gt;\
+    (if: $actionsRemaining &gt; 0)[
+
+Questions left for Jordan: $actionsRemaining.
+
+        (if: not $askedSoftware)[
+            (t8n-arrive:&quot;instant&quot;)[[Why are incidents still happening after the software update?-&gt;TuesdaySoftware]]
+        ]
+
+        (if: not $askedTesting)[
+            (t8n-arrive:&quot;instant&quot;)[[How does Waymo test its software updates?-&gt;TuesdayTesting]]
+        ]
+
+        (if: not $askedSuspension)[
+            (t8n-arrive:&quot;instant&quot;)[[Why hasn&#39;t Waymo suspended operations around school buses?-&gt;TuesdaySuspension]]
+        ]
+
+        (if: not $askedTransparency)[
+            (t8n-arrive:&quot;instant&quot;)[[What information has Waymo shared with parents?-&gt;TuesdayTransparency]]
+        ]
+
+        (if: not $askedAccountability)[
+            (t8n-arrive:&quot;instant&quot;)[[Who is responsible when a Waymo vehicle breaks the law?-&gt;TuesdayAccountability]]
+        ]
+
+    ]
+    (else:)[
+
+Before you leave, Jordan takes out a confidentiality agreement.
+
+        (t8n-arrive:&quot;instant&quot;)[[Continue-&gt;TuesdayAgreement]]
+
+    ]\
+&lt;/div&gt;\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;\
+    &lt;i&gt;$tueClock&lt;/i&gt;\
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;\
+    (if: $tueLog is an array)[\
+        (for: each _entry,...$tueLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="15" name="Tuesday End" tags="" position="500,1900" size="100,100">(if: $tueClock &lt; 1020)[\
+    (set: $tueClock to 1020)\
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Clock out&quot;))\
+]\
+&lt;h1&gt;End of Tuesday&lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;5:00 PM&lt;/time&gt;\
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;\
+&lt;/h3&gt;\
+Back at your desk, you go through the questions you asked Jordan and mark the ones he left open.\
+&lt;hr&gt;\
+&lt;h3&gt;Meeting Summary&lt;/h3&gt;\
+&lt;ul class=&quot;summary-list&quot;&gt;\
+    (if: $askedSoftware)[\
+        &lt;li&gt;Asked why vehicles continued passing stopped school buses after the software update.&lt;/li&gt;\
+    ]\
+    (if: $askedTesting)[\
+        &lt;li&gt;Asked how Waymo tests software changes before using them on public roads.&lt;/li&gt;\
+    ]\
+    (if: $askedSuspension)[\
+        &lt;li&gt;Asked why Waymo continued operating near stopped school buses.&lt;/li&gt;\
+    ]\
+    (if: $askedTransparency)[\
+        &lt;li&gt;Asked what Waymo told families about the incidents.&lt;/li&gt;\
+    ]\
+    (if: $askedAccountability)[\
+        &lt;li&gt;Asked who is accountable when a driverless vehicle passes a stopped school bus.&lt;/li&gt;\
+    ]\
+&lt;/ul&gt;\
+&lt;hr&gt;\
+(if: $signedAgreement)[\
+    Waymo has provided a restricted review summary for your investigation. You can use the information, but the agreement limits what you can share publicly.\
+]\
+(else:)[\
+    You chose not to sign Waymo&#39;s confidentiality agreement. You won&#39;t receive the additional internal records, but you remain free to discuss the information you&#39;ve gathered independently.\
 ]
 
-(if: not $askedTesting)[
-    [[How does Waymo test its software updates?-&gt;TuesdayTesting]]
-]
+Tomorrow, parents and residents will have an opportunity to raise their concerns directly.
 
-(if: not $askedSuspension)[
-    [[Why hasn&#39;t Waymo suspended operations around school buses?-&gt;TuesdaySuspension]]
-]
+&lt;i&gt;Three days remaining.&lt;/i&gt;
 
-(if: not $askedTransparency)[
-    [[What information has Waymo shared with parents?-&gt;TuesdayTransparency]]
-]
-
-(if: not $askedAccountability)[
-    [[Who is responsible when a Waymo vehicle breaks the law?-&gt;TuesdayAccountability]]
-]
-
-]
-(else:)[
-
-Jordan has one final thing he would like to discuss before ending the meeting.
-
-[[Continue-&gt;TuesdayAgreement]]
-
-]</tw-passagedata><tw-passagedata pid="14" name="Tuesday Intro" tags="" position="700,1200" size="100,100">(set: $actionsRemaining to 3)
-
-&lt;h1&gt;Tuesday&lt;/h1&gt;
-&lt;h3&gt;6:30 AM | Transportation Safety Office&lt;/h3&gt;
-
+(t8n-arrive:&quot;instant&quot;)[[Continue to Wednesday-&gt;Wednesday]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;\
+    &lt;i&gt;$tueClock&lt;/i&gt;\
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;\
+    (if: $tueLog is an array)[\
+        (for: each _entry,...$tueLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="16" name="Tuesday Intro" tags="" position="500,1150" size="100,100">(if: $tueClock is 0)[\
+    (set: $confidentialityTrustPenaltyApplied to false)\
+    (set: $actionsRemaining to 3)\
+    (set: $tueClock to 390)\
+    (set: $tueLog to (a:&quot;390|Clock in&quot;))\
+    (set: $askedSoftware to false)\
+    (set: $askedTesting to false)\
+    (set: $askedSuspension to false)\
+    (set: $askedTransparency to false)\
+    (set: $askedAccountability to false)\
+]\
+&lt;h1&gt;Tuesday&lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;\
+    &lt;time&gt;6:30 AM&lt;/time&gt;\
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;\
+&lt;/h3&gt;\
 You arrive at your office and open your computer. Yesterday&#39;s incident is still on your mind.
 
-You check your schedule for the day.
-
-&lt;hr&gt;
-
-&lt;h3&gt;Today&#39;s Schedule&lt;/h3&gt;
-
-&lt;b&gt;9:00 AM:&lt;/b&gt; Meeting with Jordan Pike, Waymo&#39;s community liaison.
+You check your schedule for the day.\
+&lt;hr&gt;\
+&lt;h3&gt;Today&#39;s Schedule&lt;/h3&gt;\
+&lt;b&gt;9:00 AM:&lt;/b&gt;\
+ Meeting with Jordan Pike, Waymo&#39;s community liaison.
 
 (if: $contactedWaymo)[
     You remember your conversation with Jordan yesterday. He mentioned that Waymo would be willing to share its internal data if you agreed to sign some paperwork.
 
-    Today, you hope to learn more about the terms of that agreement.
+    Today, you want to see what the agreement actually says.
 ]
 (else:)[
     You haven&#39;t had an opportunity to speak directly with Waymo yet. Today&#39;s meeting will give you a chance to hear the company&#39;s side of the story.
+]\
+&lt;hr&gt;\
+Parents are still waiting for answers, and Friday&#39;s deadline is getting closer.
+
+You take your questions to the meeting.
+
+(t8n-arrive:&quot;instant&quot;)[[Begin Tuesday-&gt;Tuesday Actions]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;\
+    &lt;i&gt;$tueClock&lt;/i&gt;\
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;\
+    (if: $tueLog is an array)[\
+        (for: each _entry,...$tueLog)[\
+            &lt;small&gt;_entry&lt;/small&gt;\
+        ]\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="17" name="TuesdayAccept" tags="" position="425,1750" size="100,100">{
+(if: $agreementLogged is 0)[
+    (set: $signedAgreement to true)
+    (set: $evidence to $evidence + 1)
+    (set: $companyAccess to $companyAccess + 3)
+    (set: $agreementLogged to 1)
+    (set: $tueClock to $tueClock + 10)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Agreement signed&quot;))
+    &lt;span class=&quot;filed-notice&quot; role=&quot;status&quot;&gt;Filed in Evidence&lt;/span&gt;
 ]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+(if: $signedAgreement)[
+    &lt;div class=&quot;record report&quot;&gt;
+        &lt;b&gt;Restricted Incident Review Summary&lt;/b&gt;
+
+        &lt;p&gt;Additional encounters involving stopped school buses remained under review after the software change. For each encounter, reviewers compare the recorded scene with the system’s classification of the bus and its signals. They then examine the vehicle’s recorded movement to see how it responded.&lt;/p&gt;
+
+        &lt;p&gt;The review has not established why the vehicles continued in each encounter. The available material does not establish whether the same circumstances explain the different reports.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p&gt;The agreement covers Waymo’s internal records. You can still share evidence the district collects itself, make safety recommendations, and file any report required by law.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;You decline the agreement. You can speak freely about your independently gathered information, but Jordan cannot share the restricted review.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Tuesday End]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="18" name="TuesdayAccountability" tags="" position="800,1450" size="100,100">{
+(if: not $askedAccountability and $actionsRemaining &gt; 0)[
+    (set: $askedAccountability to true)
+    (set: $actionsRemaining to $actionsRemaining - 1)
+    (set: $tueClock to $tueClock + 15)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Accountability question&quot;))
+    (set: $evidence to $evidence + 1)
+    (set: $companyAccess to $companyAccess - 1)
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Meeting with Jordan Pike&lt;/h3&gt;
+
+&lt;p&gt;“When there isn&#39;t a human driver behind the wheel, who is accountable if a Waymo passes a stopped school bus?”&lt;/p&gt;
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“Waymo needs to investigate what happened and cooperate with the authorities. But I can’t give you a legal answer about who’s liable.”&lt;/p&gt;
+
+    &lt;p&gt;Jordan closes the folder. “I’ll have to send that question to our legal team.”&lt;/p&gt;
+&lt;/div&gt;
+
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Tuesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="19" name="TuesdayAgreement" tags="" position="500,1600" size="100,100">{
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Confidentiality Agreement&lt;/h3&gt;
+Jordan offers to share Waymo’s internal review summary if you sign a confidentiality agreement.
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“If you sign, I can give you our review summary. You can use it in your investigation, but you can’t quote it to parents or publish it.”&lt;/p&gt;
+
+    &lt;p&gt;Jordan slides the agreement across the table. “It’s up to you. You can keep investigating either way.”&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;The agreement covers Waymo’s internal records. You can still share evidence the district collects itself, make safety recommendations, and file any report required by law.&lt;/p&gt;
+
+(if: $agreementLogged is 0)[
+    (t8n-arrive:&quot;instant&quot;)[[Sign the agreement-&gt;TuesdayAccept]]
+    (t8n-arrive:&quot;instant&quot;)[[Reject the agreement-&gt;TuesdayReject]]
+]
+(else:)[
+    (t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Tuesday End]]
+]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="20" name="TuesdayReject" tags="" position="575,1750" size="100,100">{
+(if: $agreementLogged is 0)[
+    (set: $signedAgreement to false)
+    (set: $agreementLogged to 1)
+    (set: $tueClock to $tueClock + 10)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Agreement declined&quot;))
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+(if: $signedAgreement)[
+    &lt;div class=&quot;record report&quot;&gt;
+        &lt;b&gt;Restricted Incident Review Summary&lt;/b&gt;
+
+        &lt;p&gt;Additional encounters involving stopped school buses remained under review after the software change. For each encounter, reviewers compare the recorded scene with the system’s classification of the bus and its signals. They then examine the vehicle’s recorded movement to see how it responded.&lt;/p&gt;
+
+        &lt;p&gt;The review has not established why the vehicles continued in each encounter. The available material does not establish whether the same circumstances explain the different reports.&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;p&gt;The agreement covers Waymo’s internal records. You can still share evidence the district collects itself, make safety recommendations, and file any report required by law.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;You decline the agreement. You can speak freely about your independently gathered information, but Jordan cannot share the restricted review.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Tuesday End]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="21" name="TuesdaySoftware" tags="" position="200,1450" size="100,100">{
+(if: not $askedSoftware and $actionsRemaining &gt; 0)[
+    (set: $askedSoftware to true)
+    (set: $actionsRemaining to $actionsRemaining - 1)
+    (set: $tueClock to $tueClock + 15)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Software question&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Meeting with Jordan Pike&lt;/h3&gt;
+
+&lt;p&gt;“If Waymo released a software update to address stopped school buses, why are we still hearing about vehicles passing them?”&lt;/p&gt;
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“We changed how the cars respond to school-bus signals. We’re checking what each car picked up and why it kept going. I don’t have the results for Oliver’s bus.”&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;You write down that Jordan hasn’t given you the findings for any individual incident.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Tuesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="22" name="TuesdaySuspension" tags="" position="500,1450" size="100,100">{
+(if: not $askedSuspension and $actionsRemaining &gt; 0)[
+    (set: $askedSuspension to true)
+    (set: $actionsRemaining to $actionsRemaining - 1)
+    (set: $tueClock to $tueClock + 15)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Suspension question&quot;))
+    (set: $mobilityImpact to $mobilityImpact + 1)
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Meeting with Jordan Pike&lt;/h3&gt;
+
+&lt;p&gt;“Why hasn&#39;t Waymo paused operations near stopped school buses while the issue is being investigated?”&lt;/p&gt;
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“People count on these rides to get to work or to a doctor. If we pause service, where does the pause start and end? I know that still leaves you with a problem at the bus stop.”&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;In your notes for Wednesday: ask riders how they would get to appointments if their usual pickup changed.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Tuesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="23" name="TuesdayTesting" tags="" position="350,1450" size="100,100">{
+(if: not $askedTesting and $actionsRemaining &gt; 0)[
+    (set: $askedTesting to true)
+    (set: $actionsRemaining to $actionsRemaining - 1)
+    (set: $tueClock to $tueClock + 20)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Testing question&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Meeting with Jordan Pike&lt;/h3&gt;
+
+&lt;p&gt;“How does Waymo decide that a software update is safe enough to use on public roads, especially near school buses?”&lt;/p&gt;
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“Our engineers test changes with recordings and on a closed course. Say another car blocks the camera’s view of a bus signal. They can test that. I can tell you how the tests work, but I can’t give you the results today.”&lt;/p&gt;
+&lt;/div&gt;
+
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Tuesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="24" name="TuesdayTransparency" tags="" position="650,1450" size="100,100">{
+(if: not $askedTransparency and $actionsRemaining &gt; 0)[
+    (set: $askedTransparency to true)
+    (set: $actionsRemaining to $actionsRemaining - 1)
+    (set: $tueClock to $tueClock + 10)
+    (set: $tueLog to $tueLog + (a:(str:$tueClock)+&quot;|Transparency question&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Tuesday&lt;/h1&gt;
+
+&lt;h3&gt;Meeting with Jordan Pike&lt;/h3&gt;
+
+&lt;p&gt;“What has Waymo actually told parents whose children may have been put at risk?”&lt;/p&gt;
+&lt;div class=&quot;record interview&quot;&gt;
+    &lt;b&gt;Jordan Pike&lt;/b&gt;
+
+    &lt;p&gt;“We’ve spoken with district officials. I can’t tell you which parents heard from us directly. I’ll take that question back to our team.”&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;p&gt;Jordan can’t say which families heard directly from Waymo. You write that down for Wednesday’s meeting.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Tuesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Tuesday&quot;&gt;
+    &lt;i&gt;$tueClock&lt;/i&gt;
+    &lt;b&gt;$actionsRemaining&lt;/b&gt;
+
+    (if: $tueLog is an array)[
+        (for: each _entry,...$tueLog)[
+            &lt;small&gt;_entry&lt;/small&gt;
+        ]
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="25" name="Wednesday" tags="" position="500,2050" size="100,100">(if: $wedClock is 0)[\
+    (set: $wedClock to 390)\
+    (set: $wedLog to (a:&quot;390|Clock in&quot;))\
+    (set: $wedRemaining to 3)\
+    (set: $heardSafety to false)\
+    (set: $heardRides to false)\
+    (set: $gaveUpdate to false)\
+    (set: $tookAccounts to false)\
+    (set: $discussedRoutes to false)\
+    (set: $wednesdayStance to &quot;&quot;)\
+]\
+&lt;h1&gt;Wednesday&lt;/h1&gt;\
+&lt;h3 class=&quot;stamp&quot;&gt;Community Meeting&lt;/h3&gt;\
+Today, the district is holding a community meeting to discuss the incidents involving Waymo vehicles and stopped school buses. Parents and residents have been invited to ask questions and share their concerns.\
+&lt;hr&gt;\
+Jennifer Sutton wants to know why families weren&#39;t informed sooner about the incidents. Natalie Walsh is concerned that restricting Waymo could make it harder for her son to attend therapy appointments.
+
+&lt;hr&gt;\
+(if: $signedAgreement)[\
+    You review the restricted information Waymo provided. You can use it to guide your decisions, but you cannot disclose its confidential contents during the meeting.\
+]\
+(else:)[\
+    You review the information you&#39;ve collected so far. Without access to Waymo&#39;s restricted records, you&#39;ll have to rely on the statements and evidence you&#39;ve gathered independently.\
+]
+
+You gather your notes and prepare to address the room.\
+(t8n-arrive:&quot;instant&quot;)[[Join the community meeting-&gt;Wednesday Opening]]\
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;\
+    &lt;i&gt;$wedClock&lt;/i&gt;\
+    &lt;b&gt;$wedRemaining&lt;/b&gt;\
+    (for: each _entry,...$wedLog)[\
+        &lt;small&gt;_entry&lt;/small&gt;\
+    ]\
+&lt;/span&gt;</tw-passagedata><tw-passagedata pid="26" name="Wednesday Opening" tags="" position="500,2200" size="100,100">{
+(if: $wedClock &lt; 540)[
+    (set: $wedClock to 540)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Community meeting&quot;))
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Community Meeting&lt;/h3&gt;
+
+&lt;p&gt;Jennifer asks, “Has Waymo given you anything else? Can we see what they told you?”&lt;/p&gt;
+
+(if: $signedAgreement)[
+    (if: not $confidentialityTrustPenaltyApplied)[
+        (set: $confidentialityTrustPenaltyApplied to true)
+        (set: $parentTrust to $parentTrust - 3)
+    ]
+
+    &lt;p&gt;“They gave me a review I can’t release,” you say. “I can share what the district confirmed on its own.”&lt;/p&gt;
+
+    &lt;p&gt;“Then how are we supposed to judge their answer?” Jennifer asks. She leaves her notebook open.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;“I didn’t accept confidential records,” you say. “I can discuss what I gathered, but I still don’t know what the vehicle detected.”&lt;/p&gt;
+]
+
+&lt;p&gt;Natalie raises her hand. “I want children safe at that stop. My son also needs to get to therapy. If his ride changes, who do I call?”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Take questions-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="27" name="Wednesday Safety" tags="" position="200,2500" size="100,100">{
+(if: not $heardSafety and $wedRemaining &gt; 0)[
+    (set: $heardSafety to true)
+    (set: $wedRemaining to $wedRemaining - 1)
+    (set: $wedClock to $wedClock + 15)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Address Jennifer’s safety concerns&quot;))
+    (set: $parentTrust to $parentTrust + 1)
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Address Jennifer’s safety concerns&lt;/h3&gt;
+
+&lt;p&gt;“Oliver reported what he saw,” you say. “But those kids will be back at the same stop tomorrow. I’m considering restrictions there.”&lt;/p&gt;
+
+&lt;p&gt;Jennifer nods. “What should I tell my daughter while you’re deciding?”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="28" name="Wednesday Rides" tags="" position="350,2500" size="100,100">{
+(if: not $heardRides and $wedRemaining &gt; 0)[
+    (set: $heardRides to true)
+    (set: $wedRemaining to $wedRemaining - 1)
+    (set: $wedClock to $wedClock + 10)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Ask Natalie about the trip to therapy&quot;))
+    (set: $mobilityImpact to $mobilityImpact + 1)
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Ask Natalie about the trip to therapy&lt;/h3&gt;
+
+&lt;p&gt;Natalie takes out her appointment reminder. “If we miss this slot, we can’t just show up an hour later. They’ll be seeing another child.”&lt;/p&gt;
+
+&lt;p&gt;You ask about a backup ride. Her sister can sometimes drive, but she needs notice to trade shifts. You write down the appointment time as well as the destination. Finding a car after the appointment starts would be little help.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="29" name="Wednesday Update" tags="" position="500,2500" size="100,100">{
+(if: not $gaveUpdate and $wedRemaining &gt; 0)[
+    (set: $gaveUpdate to true)
+    (set: $wedRemaining to $wedRemaining - 1)
+    (set: $wedClock to $wedClock + 15)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Give families a public update&quot;))
+    (set: $parentTrust to $parentTrust + 1)
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Give families a public update&lt;/h3&gt;
+
+&lt;p&gt;You start with Oliver’s call. He reported a vehicle passing his stopped bus while children were crossing. Nobody was hurt. “I can tell you what our driver saw. I can’t tell you why the vehicle kept going.”&lt;/p&gt;
+
+(if: $signedAgreement)[
+    &lt;p&gt;You keep the restricted review closed and take questions about the driver’s account.&lt;/p&gt;
+]
+
+&lt;p&gt;You promise a written update Friday. Jennifer asks for a copy for parents who couldn’t attend.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="30" name="Wednesday Accounts" tags="" position="650,2500" size="100,100">{
+(if: not $tookAccounts and $wedRemaining &gt; 0)[
+    (set: $tookAccounts to true)
+    (set: $wedRemaining to $wedRemaining - 1)
+    (set: $wedClock to $wedClock + 15)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Invite families to put their accounts on record&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Invite families to put their accounts on record&lt;/h3&gt;
+
+&lt;p&gt;Jennifer lets you record that she heard about the incident in a parent chat. Another parent heard the same way. Neither saw the vehicle pass.&lt;/p&gt;
+
+&lt;p&gt;You read the note back. “Yes,” Jennifer says. “Please keep the part about how we found out.”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="31" name="Wednesday Alternatives" tags="" position="800,2500" size="100,100">{
+(if: not $discussedRoutes and $wedRemaining &gt; 0)[
+    (set: $discussedRoutes to true)
+    (set: $wedRemaining to $wedRemaining - 1)
+    (set: $wedClock to $wedClock + 20)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Discuss changes around bus stops&quot;))
+    (set: $mobilityImpact to $mobilityImpact + 1)
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Discuss changes around bus stops&lt;/h3&gt;
+
+&lt;p&gt;You spread a map of the bus route on the table. Natalie points out that moving a pickup one block could put it across a busy road. “Can someone check the walk before they move the stop?”&lt;/p&gt;
+
+&lt;p&gt;Jennifer asks how Waymo will know when a bus is running late. A boundary on a map will need someone to update it. You take both questions back to the office.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Meeting-&gt;Wednesday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="32" name="Wednesday Actions" tags="" position="500,2350" size="100,100">{
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Community Meeting&lt;/h3&gt;
+
+(if: $wedRemaining &gt; 0)[
+    (if: not $heardSafety)[
+        (t8n-arrive:&quot;instant&quot;)[[Address Jennifer’s safety concerns-&gt;Wednesday Safety]]
+    ]
+
+    (if: not $heardRides)[
+        (t8n-arrive:&quot;instant&quot;)[[Ask Natalie about the trip to therapy-&gt;Wednesday Rides]]
+    ]
+
+    (if: not $gaveUpdate)[
+        (t8n-arrive:&quot;instant&quot;)[[Give families a public update-&gt;Wednesday Update]]
+    ]
+
+    (if: not $tookAccounts)[
+        (t8n-arrive:&quot;instant&quot;)[[Invite families to put their accounts on record-&gt;Wednesday Accounts]]
+    ]
+
+    (if: not $discussedRoutes)[
+        (t8n-arrive:&quot;instant&quot;)[[Discuss changes around bus stops-&gt;Wednesday Alternatives]]
+    ]
+]
+(else:)[
+    &lt;p&gt;Jennifer asks, “What are you recommending right now?”&lt;/p&gt;
+
+    (if: $wednesdayStance is &quot;&quot;)[
+        (t8n-arrive:&quot;instant&quot;)[[Recommend temporary restrictions at stopped buses-&gt;Wednesday Stance safety]]
+        (t8n-arrive:&quot;instant&quot;)[[Support continued service with closer monitoring-&gt;Wednesday Stance mobility]]
+        (t8n-arrive:&quot;instant&quot;)[[Focus restrictions on bus operations and plan alternative rides-&gt;Wednesday Stance balanced]]
+    ]
+    (else:)[
+        (t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Wednesday End]]
+    ]
+]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="33" name="Wednesday Stance safety" tags="" position="350,2650" size="100,100">{
+(if: $wednesdayStance is &quot;&quot;)[
+    (set: $wednesdayStance to &quot;safety&quot;)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Recommendation discussed&quot;))
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Temporary restrictions&lt;/h3&gt;
+
+&lt;p&gt;“I’ll ask for temporary restrictions at the stops. Before I ask families to trust a change, I want to see how it works there.”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Wednesday End]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="34" name="Wednesday Stance mobility" tags="" position="500,2650" size="100,100">{
+(if: $wednesdayStance is &quot;&quot;)[
+    (set: $wednesdayStance to &quot;mobility&quot;)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Recommendation discussed&quot;))
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Continued service&lt;/h3&gt;
+
+&lt;p&gt;“I’ll recommend keeping rides available. I want a named reviewer and a written response when a bus driver reports a pass.”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Wednesday End]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="35" name="Wednesday Stance balanced" tags="" position="650,2650" size="100,100">{
+(if: $wednesdayStance is &quot;&quot;)[
+    (set: $wednesdayStance to &quot;balanced&quot;)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Recommendation discussed&quot;))
+]
+
+&lt;h1&gt;Wednesday&lt;/h1&gt;
+
+&lt;h3&gt;Restrictions near bus stops&lt;/h3&gt;
+
+&lt;p&gt;“I’ll ask for restrictions around school-bus operations. For affected riders, someone needs to check the replacement trip before a pickup moves.”&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Wednesday End]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="36" name="Wednesday End" tags="" position="500,2800" size="100,100">{
+(if: $wedClock &lt; 1020)[
+    (set: $wedClock to 1020)
+    (set: $wedLog to $wedLog + (a:(str:$wedClock)+&quot;|Clock out&quot;))
+]
+
+&lt;h1&gt;End of Wednesday&lt;/h1&gt;
+
+&lt;h3 class=&quot;stamp&quot;&gt;
+    &lt;time&gt;5:00 PM&lt;/time&gt;
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;
+&lt;/h3&gt;
 
 &lt;hr&gt;
 
-Parents are still waiting for answers, and Friday&#39;s deadline is getting closer.
+&lt;h3&gt;Investigation Summary&lt;/h3&gt;
+&lt;ul class=&quot;summary-list&quot;&gt;
 
-You hope today&#39;s investigation will bring you one step closer to making a recommendation.
+    (if: $heardSafety)[
+        &lt;li&gt;Discussed protections at school bus stops.&lt;/li&gt;
+    ]
 
-[[Begin Tuesday-&gt;Tuesday Actions]]</tw-passagedata><tw-passagedata pid="15" name="TuesdayAccountability" tags="" position="887.5,1450" size="100,100"></tw-passagedata><tw-passagedata pid="16" name="TuesdayAgreement" tags="" position="1012.5,1450" size="100,100"></tw-passagedata><tw-passagedata pid="17" name="TuesdaySoftware" tags="" position="387.5,1450" size="100,100"></tw-passagedata><tw-passagedata pid="18" name="TuesdaySuspension" tags="" position="637.5,1450" size="100,100"></tw-passagedata><tw-passagedata pid="19" name="TuesdayTesting" tags="" position="512.5,1450" size="100,100"></tw-passagedata><tw-passagedata pid="20" name="TuesdayTransparency" tags="" position="762.5,1450" size="100,100"></tw-passagedata></tw-storydata>
+    (if: $heardRides)[
+        &lt;li&gt;Heard how a missed ride affects a therapy appointment.&lt;/li&gt;
+    ]
+
+    (if: $gaveUpdate)[
+        &lt;li&gt;Explained what the district can confirm independently.&lt;/li&gt;
+    ]
+
+    (if: $tookAccounts)[
+        &lt;li&gt;Recorded how parents first heard about the incident.&lt;/li&gt;
+    ]
+
+    (if: $discussedRoutes)[
+        &lt;li&gt;Discussed boundaries and backup rides for a targeted restriction.&lt;/li&gt;
+    ]
+&lt;/ul&gt;
+
+&lt;hr&gt;
+
+(if: $wednesdayStance is &quot;safety&quot;)[
+    &lt;p&gt;You asked for temporary restrictions until the company can demonstrate safeguards.&lt;/p&gt;
+]
+
+(if: $wednesdayStance is &quot;mobility&quot;)[
+    &lt;p&gt;You supported continued service with closer monitoring and reporting.&lt;/p&gt;
+]
+
+(if: $wednesdayStance is &quot;balanced&quot;)[
+    &lt;p&gt;You proposed keeping service elsewhere and arranging alternatives near bus stops.&lt;/p&gt;
+]
+
+&lt;p&gt;Back at the office tomorrow, you’ll start preparing Friday’s recommendation.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Continue to Thursday-&gt;Thursday]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Wednesday&quot;&gt;
+    &lt;i&gt;$wedClock&lt;/i&gt;
+    &lt;b&gt;$wedRemaining&lt;/b&gt;
+    (for: each _entry,...$wedLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="37" name="Thursday" tags="" position="500,2950" size="100,100">{
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;On the way to work&lt;/h3&gt;
+
+&lt;p&gt;On your way to the office, a Waymo vehicle moves across your path. You brake hard. The vehicles make contact before you can stop.&lt;/p&gt;
+
+&lt;p&gt;You pull over. Nobody appears seriously injured. You can describe the damage, but you’re less sure when the other vehicle started moving.&lt;/p&gt;
+
+(if: $wednesdayStance is &quot;safety&quot;)[
+    &lt;p&gt;Yesterday you argued for restrictions at bus stops. As you write down what happened here, you realize you can’t say exactly when the other car moved.&lt;/p&gt;
+]
+
+(if: $wednesdayStance is &quot;mobility&quot;)[
+    &lt;p&gt;Yesterday you defended continued service. You hadn’t expected to spend this morning looking at the damage to your own car.&lt;/p&gt;
+]
+
+(if: $wednesdayStance is &quot;balanced&quot;)[
+    &lt;p&gt;Yesterday you drew a careful distinction between bus stops and the rest of the route. This collision feels personal. Its cause is still uncertain.&lt;/p&gt;
+]
+
+&lt;p&gt;There was no school bus here. You write that down before calling the office.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Clock in at the office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="38" name="Thursday Documentation" tags="" position="200,3250" size="100,100">{
+(if: not $gotPreliminary and $thuRemaining &gt; 0)[
+    (set: $gotPreliminary to true)
+    (set: $thuRemaining to $thuRemaining - 1)
+    (set: $thuClock to $thuClock + 55)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Request the preliminary incident record&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Request the preliminary incident record&lt;/h3&gt;
+
+&lt;p&gt;The officer gives you the incident number and intake entry. Both vehicles and the damage are listed. The line for fault is blank.&lt;/p&gt;
+
+&lt;p&gt;You file it separately. Another reviewer can request the original.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="39" name="Thursday Witness" tags="" position="350,3250" size="100,100">{
+(if: not $gotWitness and $thuRemaining &gt; 0)[
+    (set: $gotWitness to true)
+    (set: $thuRemaining to $thuRemaining - 1)
+    (set: $thuClock to $thuClock + 45)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Take an independent witness statement&quot;))
+    (set: $evidence to $evidence + 1)
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Take an independent witness statement&lt;/h3&gt;
+
+&lt;p&gt;A shopkeeper saw the vehicles from the doorway. “I looked up when I heard the brakes. I saw where you both stopped, but I didn’t see who moved first.”&lt;/p&gt;
+
+&lt;p&gt;You write down where the shopkeeper saw the cars stop. They didn’t see the collision begin.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="40" name="Thursday Waymo" tags="" position="500,3250" size="100,100">{
+(if: not $askedCrash and $thuRemaining &gt; 0)[
+    (set: $askedCrash to true)
+    (set: $thuRemaining to $thuRemaining - 1)
+    (set: $thuClock to $thuClock + 35)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Ask Waymo about this collision&quot;))
+
+    (if: $companyAccess &gt;= 2 or ($companyAccess &gt;= 1 and not $signedAgreement))[
+        (set: $gotCrashReply to true)
+        (set: $evidence to $evidence + 1)
+    ]
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Ask Waymo about this collision&lt;/h3&gt;
+
+(if: $companyAccess &gt;= 2 or ($companyAccess &gt;= 1 and not $signedAgreement))[
+    &lt;p&gt;Jordan checks with the incident desk. A review file for this encounter is open, and the vehicle’s scene recording has been retained for review. The incident desk will accept the officer’s reference number to match the two records.&lt;/p&gt;
+
+    &lt;p&gt;Jordan sends that acknowledgment in writing. It contains no recording and makes no finding about fault.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;Jordan directs you to the general incident intake desk. You ask whether a recording was retained. The reply confirms receipt of your request and leaves that question unanswered.&lt;/p&gt;
+]
+
+(if: $signedAgreement)[
+    &lt;p&gt;The school-bus agreement gives you no special access to records from this collision.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="41" name="Thursday Disclosure" tags="" position="650,3250" size="100,100">{
+(if: not $disclosedConflict and $thuRemaining &gt; 0)[
+    (set: $disclosedConflict to true)
+    (set: $thuRemaining to $thuRemaining - 1)
+    (set: $thuClock to $thuClock + 25)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Tell your supervisor about your involvement&quot;))
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Tell your supervisor about your involvement&lt;/h3&gt;
+
+&lt;p&gt;You call your supervisor before drafting the recommendation. “I was driving one of the vehicles. Anyone who reads this report should know that.”&lt;/p&gt;
+
+&lt;p&gt;She asks you to keep your own account separate and assigns another district reviewer to check the evidence behind Friday’s recommendation. You still have to write it.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="42" name="Thursday Transport" tags="" position="800,3250" size="100,100">{
+(if: not $checkedTransport and $thuRemaining &gt; 0)[
+    (set: $checkedTransport to true)
+    (set: $thuRemaining to $thuRemaining - 1)
+    (set: $thuClock to $thuClock + 40)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Check the available backup rides&quot;))
+    (set: $mobilityImpact to $mobilityImpact + 1)
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Check the available backup rides&lt;/h3&gt;
+
+&lt;p&gt;Transportation staff walk through Natalie’s trip with you. An alternative pickup has to leave enough time to reach therapy. A ride that needs advance booking won’t cover a last-minute cancellation.&lt;/p&gt;
+
+&lt;p&gt;You note two things staff would need before moving a pickup: someone families can call to book a ride and confirmation that the proposed ride fits the appointment. Nobody can promise a seat yet.&lt;/p&gt;
+(t8n-arrive:&quot;instant&quot;)[[Return to Office-&gt;Thursday Actions]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="43" name="Thursday Actions" tags="" position="500,3100" size="100,100">{
+(if: $thuClock is 0)[
+    (set: $thuClock to 390)
+    (set: $thuLog to (a:&quot;390|Clock in&quot;))
+    (set: $thuRemaining to 3)
+    (set: $gotPreliminary to false)
+    (set: $gotWitness to false)
+    (set: $askedCrash to false)
+    (set: $disclosedConflict to false)
+    (set: $checkedTransport to false)
+    (set: $gotCrashReply to false)
+]
+
+&lt;h1&gt;Thursday&lt;/h1&gt;
+
+&lt;h3&gt;Transportation Safety Office&lt;/h3&gt;
+
+(if: $thuRemaining &gt; 0)[
+    (if: not $gotPreliminary)[
+        (t8n-arrive:&quot;instant&quot;)[[Request the preliminary incident record-&gt;Thursday Documentation]]
+    ]
+
+    (if: not $gotWitness)[
+        (t8n-arrive:&quot;instant&quot;)[[Take an independent witness statement-&gt;Thursday Witness]]
+    ]
+
+    (if: not $askedCrash)[
+        (t8n-arrive:&quot;instant&quot;)[[Ask Waymo about this collision-&gt;Thursday Waymo]]
+    ]
+
+    (if: not $disclosedConflict)[
+        (t8n-arrive:&quot;instant&quot;)[[Tell your supervisor about your involvement-&gt;Thursday Disclosure]]
+    ]
+
+    (if: not $checkedTransport)[
+        (t8n-arrive:&quot;instant&quot;)[[Check the available backup rides-&gt;Thursday Transport]]
+    ]
+]
+(else:)[
+    &lt;p&gt;You spend the rest of the shift separating your account from what others can confirm and preparing Friday’s report.&lt;/p&gt;
+    (t8n-arrive:&quot;instant&quot;)[[Finish Workday-&gt;Thursday End]]
+]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="44" name="Thursday End" tags="" position="500,3400" size="100,100">{
+(if: $thuClock &lt; 1020)[
+    (set: $thuClock to 1020)
+    (set: $thuLog to $thuLog + (a:(str:$thuClock)+&quot;|Clock out&quot;))
+]
+
+&lt;h1&gt;End of Thursday&lt;/h1&gt;
+
+&lt;h3 class=&quot;stamp&quot;&gt;
+    &lt;time&gt;5:00 PM&lt;/time&gt;
+    &lt;span&gt;Transportation Safety Office&lt;/span&gt;
+&lt;/h3&gt;
+
+&lt;hr&gt;
+
+&lt;h3&gt;Investigation Summary&lt;/h3&gt;
+&lt;ul class=&quot;summary-list&quot;&gt;
+
+    (if: $gotPreliminary)[
+        &lt;li&gt;Obtained the responding officer’s preliminary account.&lt;/li&gt;
+    ]
+
+    (if: $gotWitness)[
+        &lt;li&gt;Recorded a witness’s limited view of the collision.&lt;/li&gt;
+    ]
+
+    (if: $askedCrash)[
+        &lt;li&gt;Requested information about the separate collision.&lt;/li&gt;
+    ]
+
+    (if: $disclosedConflict)[
+        &lt;li&gt;Disclosed the collision and arranged independent review.&lt;/li&gt;
+    ]
+
+    (if: $checkedTransport)[
+        &lt;li&gt;Checked advance booking and pickup constraints.&lt;/li&gt;
+    ]
+&lt;/ul&gt;
+
+&lt;hr&gt;
+
+&lt;p&gt;What happened on your commute remains a separate question from what happened at Green Lake.&lt;/p&gt;
+
+(if: $disclosedConflict)[
+    &lt;p&gt;Your supervisor has arranged a second review before the recommendation goes forward.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;Your supervisor has yet to hear from you about your part in the collision.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Continue to Friday-&gt;Friday]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Thursday&quot;&gt;
+    &lt;i&gt;$thuClock&lt;/i&gt;
+    &lt;b&gt;$thuRemaining&lt;/b&gt;
+    (for: each _entry,...$thuLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="45" name="Friday" tags="" position="500,3550" size="100,100">{
+(if: $friClock is 0)[
+    (set: $friClock to 390)
+    (set: $friLog to (a:&quot;390|Clock in&quot;))
+    (set: $finalRecommendation to &quot;&quot;)
+    (set: $misrepresentedCollision to false)
+    (set: $collisionStatementFiled to false)
+]
+
+&lt;h1&gt;Friday&lt;/h1&gt;
+
+&lt;h3&gt;District recommendation&lt;/h3&gt;
+
+&lt;p&gt;Your report goes to the council and regulators today. You can recommend restrictions. The decision to impose them belongs elsewhere.&lt;/p&gt;
+
+(if: $disclosedConflict)[
+    &lt;p&gt;A second reviewer will check which conclusions are supported independently of your account.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;Your account of yesterday’s crash is personal. Keep it separate from the driver’s report about the children at Green Lake.&lt;/p&gt;
+]
+
+(if: $filedReport)[
+    &lt;p&gt;You still have the state incident report you saved on Monday.&lt;/p&gt;
+]
+
+(if: $collisionStatementFiled is not true and $finalRecommendation is &quot;&quot;)[
+    &lt;h3&gt;Your collision statement&lt;/h3&gt;
+
+    &lt;p&gt;The available records do not establish who caused Thursday’s collision. What will you put in the report?&lt;/p&gt;
+    (link:&quot;State that fault remains undetermined&quot;)[
+        (if: $collisionStatementFiled is not true)[
+            (set: $collisionStatementFiled to true)
+        ]
+        (goto:&quot;Friday&quot;)
+    ]
+    (link:&quot;Claim the collision proves Waymo was at fault&quot;)[
+        (if: $collisionStatementFiled is not true)[
+            (set: $collisionStatementFiled to true)
+            (set: $misrepresentedCollision to true)
+        ]
+        (goto:&quot;Friday&quot;)
+    ]
+]
+(else:)[
+    (if: $finalRecommendation is &quot;&quot;)[
+        (if: not $signedAgreement and $parentTrust &gt;= 2 and $evidence &gt;= 2)[
+            (t8n-arrive:&quot;instant&quot;)[[Recommend public accountability and independent oversight-&gt;Friday Public]]
+        ]
+        (else:)[
+            (if: $signedAgreement)[
+                &lt;p&gt;You can still publish the district’s own findings and recommend restrictions. The parents asking for a public review want to see the evidence behind it, including the Waymo summary you agreed to keep private.&lt;/p&gt;
+            ]
+            (else:)[
+                &lt;p&gt;You don’t yet have both the documented support and the backing from families for a parent-led public release.&lt;/p&gt;
+            ]
+        ]
+        (t8n-arrive:&quot;instant&quot;)[[Negotiate safeguards with Waymo-&gt;Friday Private]]
+        (t8n-arrive:&quot;instant&quot;)[[Recommend targeted restrictions and backup rides-&gt;Friday Targeted]]
+    ]
+    (else:)[
+        (t8n-arrive:&quot;instant&quot;)[[Read the follow-up-&gt;Two Weeks Later]]
+    ]
+]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Friday&quot;&gt;
+    &lt;i&gt;$friClock&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+    (for: each _entry,...$friLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="46" name="Friday Public" tags="" position="350,3700" size="100,100">{
+(if: $finalRecommendation is &quot;&quot; and not $signedAgreement and $parentTrust &gt;= 2 and $evidence &gt;= 2)[
+    (set: $finalRecommendation to &quot;public&quot;)
+
+    (if: $friClock &lt; 1020)[
+        (set: $friClock to 1020)
+        (set: $friLog to $friLog + (a:&quot;1020|Recommendation submitted&quot;))
+        (set: $friLog to $friLog + (a:(str:$friClock)+&quot;|Clock out&quot;))
+    ]
+]
+
+&lt;h1&gt;Friday&lt;/h1&gt;
+
+&lt;h3&gt;Public accountability&lt;/h3&gt;
+
+&lt;p&gt;You recommend temporary restrictions at bus stops and an independent review before the restrictions are lifted. The district sends the proposal to the council and publishes the evidence behind it so families can check the findings for themselves.&lt;/p&gt;
+
+(if: $wednesdayStance is &quot;safety&quot;)[
+    &lt;p&gt;You told Jennifer you wanted restrictions until someone checked that the changes worked. Your report names an independent reviewer for that job.&lt;/p&gt;
+]
+(else-if: $wednesdayStance is &quot;mobility&quot;)[
+    &lt;p&gt;On Wednesday you supported keeping rides available. In the report you explain why you now want a pause at bus stops while an independent reviewer checks the evidence.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;On Wednesday you proposed limits near bus stops. Now you’re also asking for the findings to be public before those limits are lifted.&lt;/p&gt;
+]
+
+(if: $evidence &gt;= 3)[
+    (if: $metBusDriver)[
+        &lt;p&gt;Families can read Oliver’s statement alongside the dashcam footage he gave you.&lt;/p&gt;
+    ]
+    (else-if: $tookAccounts)[
+        &lt;p&gt;The public report includes the parents’ accounts of how they heard the news. It identifies Oliver as the person who saw the car pass.&lt;/p&gt;
+    ]
+    (else:)[
+        &lt;p&gt;You identify Oliver’s call as the source for the account of what happened at Green Lake.&lt;/p&gt;
+    ]
+]
+(else:)[
+    &lt;p&gt;You identify which details still depend on a single account so families can see what needs checking.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Two weeks later-&gt;Two Weeks Later]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Friday&quot;&gt;
+    &lt;i&gt;$friClock&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+    (for: each _entry,...$friLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="47" name="Friday Private" tags="" position="500,3700" size="100,100">{
+(if: $finalRecommendation is &quot;&quot;)[
+    (set: $finalRecommendation to &quot;private&quot;)
+
+    (if: $friClock &lt; 1020)[
+        (set: $friClock to 1020)
+        (set: $friLog to $friLog + (a:&quot;1020|Recommendation submitted&quot;))
+        (set: $friLog to $friLog + (a:(str:$friClock)+&quot;|Clock out&quot;))
+    ]
+]
+
+&lt;h1&gt;Friday&lt;/h1&gt;
+
+&lt;h3&gt;Private cooperation&lt;/h3&gt;
+
+&lt;p&gt;You ask Waymo to track what its vehicles do around stopped buses and test whether they stop when they should. You want the results sent to a district reviewer on a regular schedule. Families will still need a way to challenge findings they can’t inspect.&lt;/p&gt;
+
+(if: $wednesdayStance is &quot;mobility&quot;)[
+    &lt;p&gt;On Wednesday you asked for a written response when a driver reports a pass. You put that request in the terms you take to Waymo.&lt;/p&gt;
+]
+(else-if: $wednesdayStance is &quot;safety&quot;)[
+    &lt;p&gt;You told families you wanted temporary restrictions. This proposal lets service continue while the district checks Waymo’s reports.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;On Wednesday you proposed changing where rides could operate. This time you’re asking Waymo to change how it reports incidents.&lt;/p&gt;
+]
+
+(if: $evidence &gt;= 3)[
+    (if: $metBusDriver)[
+        &lt;p&gt;You ask Waymo to compare its account of Green Lake with Oliver’s statement and the dashcam footage.&lt;/p&gt;
+    ]
+    (else-if: $tookAccounts)[
+        &lt;p&gt;The parents’ meeting notes show how news spread in a group chat. You ask what families will hear directly the next time a driver reports a pass.&lt;/p&gt;
+    ]
+    (else:)[
+        &lt;p&gt;You ask Jordan to use Oliver’s Monday call when Waymo reviews the Green Lake incident.&lt;/p&gt;
+    ]
+]
+(else:)[
+    &lt;p&gt;You flag the details Waymo still needs to check against its own records.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Two weeks later-&gt;Two Weeks Later]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Friday&quot;&gt;
+    &lt;i&gt;$friClock&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+    (for: each _entry,...$friLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="48" name="Friday Targeted" tags="" position="650,3700" size="100,100">{
+(if: $finalRecommendation is &quot;&quot;)[
+    (set: $finalRecommendation to &quot;targeted&quot;)
+
+    (if: $friClock &lt; 1020)[
+        (set: $friClock to 1020)
+        (set: $friLog to $friLog + (a:&quot;1020|Recommendation submitted&quot;))
+        (set: $friLog to $friLog + (a:(str:$friClock)+&quot;|Clock out&quot;))
+    ]
+]
+
+&lt;h1&gt;Friday&lt;/h1&gt;
+
+&lt;h3&gt;Targeted restrictions&lt;/h3&gt;
+
+&lt;p&gt;You recommend temporary restrictions around active bus stops and loading corridors. Service would continue elsewhere. You ask who will update the boundaries when a bus runs late.&lt;/p&gt;
+
+(if: $wednesdayStance is &quot;balanced&quot;)[
+    &lt;p&gt;You keep the promise you made to riders on Wednesday: check the replacement trip before moving a pickup.&lt;/p&gt;
+]
+(else-if: $wednesdayStance is &quot;mobility&quot;)[
+    &lt;p&gt;On Wednesday you backed continued service. You still want rides available, but you now draw a boundary around stops while children are boarding.&lt;/p&gt;
+]
+(else:)[
+    &lt;p&gt;You told families you wanted temporary restrictions. The proposal spells out where they would apply and where riders could still get picked up.&lt;/p&gt;
+]
+
+(if: $evidence &gt;= 3)[
+    (if: $metBusDriver)[
+        &lt;p&gt;You use Oliver’s statement and footage to explain why the proposal covers the stretch where children cross.&lt;/p&gt;
+    ]
+    (else-if: $tookAccounts)[
+        &lt;p&gt;You include the parents’ meeting notes and identify Oliver as the source for the crossing itself.&lt;/p&gt;
+    ]
+    (else:)[
+        &lt;p&gt;You use the stop Oliver identified in his call to explain where the proposed restriction would apply.&lt;/p&gt;
+    ]
+]
+(else:)[
+    &lt;p&gt;You mark the details that still need checking before the district can settle on a boundary.&lt;/p&gt;
+]
+(t8n-arrive:&quot;instant&quot;)[[Two weeks later-&gt;Two Weeks Later]]
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Friday&quot;&gt;
+    &lt;i&gt;$friClock&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+    (for: each _entry,...$friLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="49" name="Two Weeks Later" tags="" position="500,3850" size="100,100">{
+&lt;h1&gt;Two weeks later&lt;/h1&gt;
+
+(if: $parentTrust &lt;= -3 and $disclosedConflict is false and $misrepresentedCollision is true)[
+
+    &lt;h3&gt;Dismissed&lt;/h3&gt;
+
+    &lt;p&gt;When the district checks the collision record cited in your report, your supervisor sees your name listed as a driver. This is the first she has heard of your involvement. She asks what supports your statement that Waymo caused the crash. The record contains no finding of fault.&lt;/p&gt;
+
+    &lt;p&gt;The district withdraws your recommendation pending review. During the investigation, your supervisor asks why you left out your part in the crash and what made you say Waymo caused it.&lt;/p&gt;
+
+    &lt;p&gt;At the end of the review, your supervisor tells you the district is terminating your employment. Another director will take over the school-bus investigation.&lt;/p&gt;
+]
+(else:)[
+    (if: $finalRecommendation is &quot;public&quot;)[
+
+        &lt;h3&gt;Public accountability&lt;/h3&gt;
+
+        &lt;p&gt;Jennifer brings a marked-up copy of the public report to the district office. “This part I can explain to my daughter,” she says. She has circled the proposed restriction. “When does it actually start?” The agency is still reviewing the request.&lt;/p&gt;
+
+        &lt;p&gt;Natalie asks who will arrange rides if the proposal goes ahead. Releasing the report hasn’t answered that question.&lt;/p&gt;
+
+        (if: $evidence &gt;= 3)[
+
+            &lt;p&gt;The district has several records supporting its recommendation.&lt;/p&gt;
+        ]
+        (else:)[
+
+            &lt;p&gt;The reviewer asks what else the district can verify before extending the restrictions.&lt;/p&gt;
+        ]
+    ]
+
+    (if: $finalRecommendation is &quot;private&quot;)[
+
+        &lt;h3&gt;Private cooperation&lt;/h3&gt;
+
+        &lt;p&gt;The district and Waymo are still working through the reporting arrangements. Jennifer wants to know what families will hear if another vehicle passes a bus. Natalie wants to know whether her son can count on his usual ride next week.&lt;/p&gt;
+
+        (if: $companyAccess &gt;= 2)[
+
+            &lt;p&gt;Jordan commits to sending follow-up findings to the district reviewer. Jennifer asks whether families will hear from that reviewer if it happens again.&lt;/p&gt;
+        ]
+        (else:)[
+
+            &lt;p&gt;Jordan agrees to another conversation. Waymo still hasn’t given the district a date for its next report.&lt;/p&gt;
+        ]
+
+        (if: $signedAgreement)[
+
+            &lt;p&gt;You can discuss your own findings with Jennifer. The restricted review stays in the folder.&lt;/p&gt;
+        ]
+    ]
+
+    (if: $finalRecommendation is &quot;targeted&quot;)[
+
+        &lt;h3&gt;Targeted restrictions&lt;/h3&gt;
+
+        &lt;p&gt;The agencies are considering the proposed loading-zone restrictions. Jennifer asks what happens when a bus stops just outside the marked area. Natalie asks who will pick up the phone when her regular ride can’t reach her.&lt;/p&gt;
+
+        (if: $mobilityImpact &gt;= 2)[
+
+            &lt;p&gt;Your proposal assigns district staff to check changed pickups against appointment times and coordinate advance bookings. Natalie asks them to try the trip with her before calling it workable.&lt;/p&gt;
+        ]
+        (else:)[
+
+            &lt;p&gt;The draft lists which stops would change. Natalie still has no one to call about a ride to her son’s next appointment.&lt;/p&gt;
+        ]
+    ]
+
+    (if: $parentTrust &lt; 0)[
+
+        &lt;p&gt;Jennifer still questions how much the district has kept from families. She asks for independent confirmation.&lt;/p&gt;
+    ]
+    (else:)[
+        (if: $parentTrust &gt;= 2)[
+
+            &lt;p&gt;Jennifer offers to take the district’s update back to other families, including the questions she still wants answered.&lt;/p&gt;
+        ]
+    ]
+
+    (if: $disclosedConflict)[
+
+        &lt;p&gt;Because you reported your own collision, another reviewer checked the recommendation against the district’s records.&lt;/p&gt;
+    ]
+    (else:)[
+
+        &lt;p&gt;Your own involvement in the collision is still absent from the review. If the report circulates, readers may reasonably ask how it affected your judgment.&lt;/p&gt;
+    ]
+
+    &lt;hr&gt;
+
+    (if: $finalRecommendation is &quot;public&quot;)[
+
+        &lt;p&gt;Oliver says, “I&#39;m glad people are finally paying attention. But until something actually changes on the road, I&#39;m still going to be watching every car that comes near my bus.”&lt;/p&gt;
+    ]
+
+    (if: $finalRecommendation is &quot;private&quot;)[
+
+        &lt;p&gt;Oliver says, “I keep hearing that they&#39;re working on it. I hope they are. I&#39;m the one who has to make sure those kids get across the street every morning.”&lt;/p&gt;
+    ]
+
+    (if: $finalRecommendation is &quot;targeted&quot;)[
+
+        &lt;p&gt;Oliver says, “If they can keep these cars from passing stopped buses, that&#39;s a start. I just want to know who&#39;s making sure the rules are followed.”&lt;/p&gt;
+    ]
+]
+
+&lt;p&gt;Who gets to decide when a technology is safe enough for everyone else to live with its risks?&lt;/p&gt;
+&lt;div class=&quot;epilogue-controls&quot;&gt;
+    (link:&quot;Back to Home&quot;)[
+        (restart:)
+    ]
+&lt;/div&gt;
+
+&lt;span hidden class=&quot;log-state&quot; data-day=&quot;Friday&quot;&gt;
+    &lt;i&gt;$friClock&lt;/i&gt;
+    &lt;b&gt;&lt;/b&gt;
+    (for: each _entry,...$friLog)[
+        &lt;small&gt;_entry&lt;/small&gt;
+    ]
+&lt;/span&gt;
+}</tw-passagedata><tw-passagedata pid="50" name="Evidence index" tags="footer" position="800,250" size="100,100">{
+&lt;span hidden class=&quot;earned-records&quot;&gt;
+
+    (if: $metBusDriver is true)[
+        &lt;i data-file=&quot;0&quot;&gt;&lt;/i&gt;
+        &lt;i data-file=&quot;1&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $metParent is true)[
+        &lt;i data-file=&quot;2&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $contactedWaymo is true)[
+        &lt;i data-file=&quot;3&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $readEmail is true)[
+        &lt;i data-file=&quot;4&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $filedReport is true)[
+        &lt;i data-file=&quot;5&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $signedAgreement is true)[
+        &lt;i data-file=&quot;6&quot;&gt;&lt;/i&gt;
+        &lt;i data-file=&quot;7&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $tookAccounts is true)[
+        &lt;i data-file=&quot;8&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $gotPreliminary is true)[
+        &lt;i data-file=&quot;9&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $gotWitness is true)[
+        &lt;i data-file=&quot;10&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $gotCrashReply is true)[
+        &lt;i data-file=&quot;11&quot;&gt;&lt;/i&gt;
+    ]
+
+    (if: $checkedTransport is true)[
+        &lt;i data-file=&quot;12&quot;&gt;&lt;/i&gt;
+    ]
+&lt;/span&gt;
+
+(if: $monClock &gt; 0 and not ((a:&quot;Start&quot;,&quot;Instructions&quot;,&quot;About&quot;,&quot;Introduction&quot;) contains (passage:)&#39;s name))[
+    &lt;span hidden class=&quot;investigation-active&quot;&gt;&lt;/span&gt;
+]
+}</tw-passagedata></tw-storydata>
 <script title="Twine engine code" data-main="harlowe">(function(){"use strict";
 var require,define;!function(){var e={},r={};require=function(i){var n=e[i];return n&&(r[i]=n[1].apply(void 0,n[0].map(require)),e[i]=void 0),r[i]},(define=function(r,i,n){if("function"==typeof r)return r();e[r]=[i,n]}).amd=!0}();/*!
  * https://github.com/paulmillr/es6-shim
